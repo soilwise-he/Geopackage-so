@@ -33,55 +33,40 @@
 | Name | Type | Constraints | Description |
 |------|------|-------------|-------------|
 | `id` | `INTEGER` | PRIMARY KEY | A unique, read-only attribute that serves as an identifier for the entity. |
-| `guid` | `TEXT` |  | Universally unique identifier. |
+| `guid` | `TEXT` | UNIQUE, CHECK | Unique identifier of the ObservedProperty. When provided, it must be a well-formed URI (see note below). |
 | `name` | `TEXT` | NOT NULL | A property provides a label for ObservedProperty entity, commonly a descriptive name. |
-| `definition` | `TEXT` | NOT NULL | The URI of the ObservedProperty. Dereferencing this URI SHOULD result in a representation of the definition of the ObservedProperty. The definition SHOULD be unique in a service. |
+| `definition` | `TEXT` | NOT NULL, CHECK | The URI of the ObservedProperty. Dereferencing this URI SHOULD result in a representation of the definition of the ObservedProperty. The definition SHOULD be unique in a service. It must be a well-formed URI (see note below). |
 | `description` | `TEXT` |  | A description about the ObservedProperty. |
 | `properties` | `TEXT` |  | mime type: 'application/json'. A JSON Object containing user-annotated properties as key-value pairs. |
 | `source` | `TEXT` | NOT NULL, DEFAULT 'Local' | Indicate the origin of the data. In the case of the insertion of new properties by the user, these will be marked with the label «Local». |
 
+> [!NOTE]
+> `CHECK` constraints on **`guid`** and **`definition`**: when the value is not NULL, it must be a well-formed URI, that is: a text without leading/trailing spaces and without any whitespace character (space, TAB, LF, CR), starting with the scheme `http://`, `https://` or `ftp://` (case-insensitive), followed by a non-empty authority (host) that does not end with a dot.
+
 
 ### Table Identifiers
 In this table, the primary key is the *id* field (integer, auto-incrementing).  
-There is also a text field named **GUID**, which stores a *UUID* (Universally Unique Identifier) compliant with RFC 4122.
+There is also a text field named **GUID**, which is the identifier of the observed property and is declared `UNIQUE`. In this table the GUID is **not** a generated UUID: it is not declared NOT NULL, but it is subject to a `CHECK` constraint that requires it, when provided, to be a well-formed URI (`http`, `https` or `ftp`). No trigger is defined on this table, so the GUID is **not** generated automatically and the value must be supplied at insertion.
 
-Although GUID is not mandatory at the schema level (it is not declared NOT NULL), its functional requirement is enforced by two triggers:
-- **observedpropertyguid (INSERT)** trigger: if GUID is missing or empty, a correctly formatted UUID is generated and inserted automatically.
-- **observedpropertyguidupdate (UPDATE)** trigger: prevents any modification of GUID after insertion, making it immutable (effectively behaving as a stable key).  
-
-Any foreign keys (FK) from other tables reference this table’s GUID field rather than the id field, ensuring stable and interoperable references across datasets and database instances.
+Any foreign keys (FK) from other tables reference this table’s GUID field rather than the id field. Since those foreign keys are declared with `ON UPDATE CASCADE`, a change of the GUID is propagated to the referencing tables.
 
 > [!NOTE]
-> **GUID management** is handled by database triggers, which ensure their automatic generation at the time of record insertion, **without any user involvement**.
+> **GUID management** for this table is **not** handled by database triggers: the GUID (a URI) must be provided by the user at the time of record insertion.
 
 ### Relationships (as child)
 - None
 
 ### Referenced by (as parent)
 - `datastream.guid_observedproperty` → `observedproperty.guid` (**ON UPDATE** CASCADE, **ON DELETE** CASCADE)
-- `obsprocedure_obsdproperty.guid_observedproperty` → `observedproperty.guid` (**ON UPDATE** CASCADE, **ON DELETE** RESTRICT)
+- `obsprocedure_obsdproperty.guid_observedproperty` → `observedproperty.guid` (**ON UPDATE** CASCADE, **ON DELETE** CASCADE)
 
 ### Indexes
-- None
+
+| Name | Unique | Columns | Origin | Partial |
+|------|--------|---------|--------|---------|
+| `sqlite_autoindex_observedproperty_1` | Yes | `guid` | `u` | No |
+
+*Note:* the `sqlite_autoindex_…` index (origin `u`) is created automatically by SQLite to enforce the `UNIQUE` constraint declared on `guid`.
 
 ### Triggers
-For every trigger you will find:
-
-- **When it runs** (BEFORE/AFTER, INSERT/UPDATE/DELETE)
-- **What it reads and compares** (columns, lookups in other tables)
-- **What happens on success** (the statement proceeds, optional updates)
-- **What happens on failure** (the exact error text raised)
-
- 
-
-
-
-#### `observedpropertyguid` / `observedpropertyguidupdate`
-**When they run:** AFTER INSERT / AFTER UPDATE OF `guid`
-
-**What they do:** Assign GUID at insert when missing; block later changes.
-
-**If the check passes:** Insert writes GUID; unchanged updates proceed.
-
-**If the check fails:** On change, abort with: `Cannot update guid column.`
-
+- None
