@@ -1,6 +1,6 @@
 ---
 -- title: "Howto: Update the codelist table to guarantee coherent data input using triggers in a GeoPackage template for INSPIRE Soil data"
--- date: 02/12/2025
+-- date: 27/11/2026
 -- author: Andrea Lachi - andrea.lachi@crea.gov.it
 ---
 --------------------------------------------------------------
@@ -1319,26 +1319,6 @@ INSERT INTO codelist (id, label, collection) VALUES ('https://catalogue.unccd.in
 INSERT INTO codelist (id, label, collection) VALUES ('https://catalogue.unccd.int/402_a-i3794e.pdf#Thapto', 'Thapto', 'WRBSpecifierValue2014');
 
 
-
--- *** INTERNAL *** codelist for managing forms 
--- Define the featuretype
--- FEATURE observableproperty
--- CODELIST for internal management of Qgis forms
-
--- INSERT INTO "codelist" (id, label, collection) VALUES ('profileelement', 'profileelement', 'featuretype');
--- INSERT INTO "codelist" (id, label, collection) VALUES ('soilprofile', 'soilprofile', 'featuretype');
--- INSERT INTO "codelist" (id, label, collection) VALUES ('soilderivedobject', 'soilderivedobject', 'featuretype');
--- INSERT INTO "codelist" (id, label, collection) VALUES ('soilsite', 'soilsite', 'featuretype');
-
--- *** INTERNAL *** codelist for managing forms 
--- Define the PhenomenonType
--- FEATURE observableproperty
--- CODELIST for internal management of Qgis forms
-
--- INSERT INTO "codelist" (id, label, collection) VALUES ('chemical', 'chemical', 'PhenomenonType');
--- INSERT INTO "codelist" (id, label, collection) VALUES ('biological', 'biological', 'PhenomenonType');
--- INSERT INTO "codelist" (id, label, collection) VALUES ('physical', 'physical', 'PhenomenonType');
-
 -- ProcessParameterNameValue
 -- FEATURE processparameter
 -- CODELIST AGROPRTAL - LOD 
@@ -1365,8 +1345,11 @@ INSERT INTO "codelist" (id, label, collection) VALUES ('https://agroportal.lirmm
 INSERT INTO "codelist" (id, label, collection) VALUES ('https://agroportal.lirmm.fr/ontologies/ONTOBIOTOPE/OBT_001169', 'Laboratory determination', 'ProcessParameterNameValue');
 INSERT INTO "codelist" (id, label, collection) VALUES ('https://lod.nal.usda.gov/nalt/17521', 'Sensor', 'ProcessParameterNameValue');
 INSERT INTO "codelist" (id, label, collection) VALUES ('https://lod.nal.usda.gov/nalt/136977', 'Expert attribution', 'ProcessParameterNameValue');
-INSERT INTO "codelist" (id, label, collection) VALUES ('https://lod.nal.usda.gov/nalt/52488', 'Classificazione, classe, categoria', 'ProcessParameterNameValue');
-
+--
+-- INSERT INTO "codelist" (id, label, collection) VALUES ('https://lod.nal.usda.gov/nalt/52488', 'Classificazione, classe, categoria', 'ProcessParameterNameValue');
+-- ERRORE DI CHIAVE, HO CAMBIATO IN 
+INSERT INTO "codelist" (id, label, collection) VALUES ('https://lod.nal.usda.gov/nalt/52489', 'Classificazione, classe, categoria', 'ProcessParameterNameValue');
+--
 
 
 
@@ -1587,17 +1570,6 @@ INSERT INTO "codelist" (id, label, collection) VALUES ('http://inspire.ec.europa
 INSERT INTO "codelist" (id, label, collection) VALUES ('http://inspire.ec.europa.eu/codelist/ProfileElementParameterNameValue/nickelContent', 'nickel content', 'ProfileElementParameterNameValue');
 
 
--- EncodingType
--- PARAMETER feature
--- CODELIST STA2
--- https://hylkevds.github.io/23-019/23-019.html#location-encodingType-value-codes
-
-
---INSERT INTO "codelist" (id, label, definition, collection, featuretype, phenomenon, featuretype_phenomenon, parent) VALUES ('application/geo+json', 'GeoJSON', 'GeoJSON', 'encodingType', null, null, null, null);
---INSERT INTO "codelist" (id, label, definition, collection, featuretype, phenomenon, featuretype_phenomenon, parent) VALUES ('application/geopose+json', 'GeoPose', 'GeoPose', 'encodingType', null, null, null, null);
---INSERT INTO "codelist" (id, label, definition, collection, featuretype, phenomenon, featuretype_phenomenon, parent) VALUES ('text/plain', 'WKT', 'WKT', 'encodingType', null, null, null, null);
---INSERT INTO "codelist" (id, label, definition, collection, featuretype, phenomenon, featuretype_phenomenon, parent) VALUES ('application/geopackage+sqlite3', 'Geopackage', 'Geopackage', 'encodingType', null, null, null, null);
-
 -- ResultType
 -- PARAMETER Datatstream
 -- STA2
@@ -1611,66 +1583,12 @@ INSERT INTO "codelist" (id, label, collection) VALUES ('Count', 'Count', 'result
 INSERT INTO "codelist" (id, label, collection) VALUES ('Text', 'Text', 'resultType');
 
 
---
---INSERT INTO featuretype (id, name, definition, description, properties) VALUES (1, 'Soil Site', 'http://inspire.ec.europa.eu/featureconcept/SoilSite:1', 'An area within a larger survey, study or monitored area, where a specific soil investigation is carried out.', null);
---INSERT INTO featuretype (id, name, definition, description, properties) VALUES (2, 'Soil Profile', 'http://inspire.ec.europa.eu/featureconcept/SoilProfile:1', 'A description of the soil that is characterized by a vertical succession of profile elements.', null);
---INSERT INTO featuretype (id, name, definition, description, properties) VALUES (3, 'Profile Element', 'http://inspire.ec.europa.eu/featureconcept/ProfileElement:1', 'An abstract spatial object type grouping soil layers and / or horizons for functional/operational aims.', null);
---INSERT INTO featuretype (id, name, definition, description, properties) VALUES (4, 'Soil Derived Object', 'http://inspire.ec.europa.eu/featureconcept/SoilDerivedObject:1', 'A spatial object type for representing spatial objects with soil-related property derived from one or more soil and possibly other non soil properties.', null);
---
-
--- 
-
--- TEST category codes
-
-/*
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode', 'biologicalFeaturesValueCode', 'Category');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingLocationValueCode', 'coatingLocationValueCode', 'Category');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode', 'coatingNatureValueCode', 'Category');
-
-
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode-A', 'Artefacts', 'http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode-B', 'Burrows (unspecified)', 'http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode-BI', 'Infilled large burrows', 'http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode-BO', 'Open large burrows', 'http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode-C', 'Charcoal', 'http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode-E', 'Earthworm channels', 'http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode-I', 'Other insect activity', 'http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode-P', 'Pedotubules', 'http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode-T', 'Termite or ant channels and nests', 'http://w3id.org/glosis/model/codelists/biologicalFeaturesValueCode');
-
-
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingLocationValueCode-BR', 'Bridges between sand grains', 'http://w3id.org/glosis/model/codelists/coatingLocationValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingLocationValueCode-CF', 'Coarse fragments', 'http://w3id.org/glosis/model/codelists/coatingLocationValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingLocationValueCode-LA', 'Lamellae (clay bands)', 'http://w3id.org/glosis/model/codelists/coatingLocationValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingLocationValueCode-NS', 'No specific location', 'http://w3id.org/glosis/model/codelists/coatingLocationValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingLocationValueCode-P', 'Pedfaces', 'http://w3id.org/glosis/model/codelists/coatingLocationValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingLocationValueCode-PH', 'Horizontal pedfaces', 'http://w3id.org/glosis/model/codelists/coatingLocationValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingLocationValueCode-PV', 'Vertical pedfaces', 'http://w3id.org/glosis/model/codelists/coatingLocationValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingLocationValueCode-VO', 'Voids', 'http://w3id.org/glosis/model/codelists/coatingLocationValueCode');
-
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode-C', 'Clay', 'http://w3id.org/glosis/model/codelists/coatingNatureValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode-CC', 'Calcium carbonate', 'http://w3id.org/glosis/model/codelists/coatingNatureValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode-CH', 'Clay and humus (organic matter)', 'http://w3id.org/glosis/model/codelists/coatingNatureValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode-CS', 'Clay and sesquioxides', 'http://w3id.org/glosis/model/codelists/coatingNatureValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode-GB', 'Gibbsite', 'http://w3id.org/glosis/model/codelists/coatingNatureValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode-H', 'Humus', 'http://w3id.org/glosis/model/codelists/coatingNatureValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode-HC', 'Hypodermic coatings (Hypodermic coatings', 'are field-scale features');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode-JA', 'Jarosite', 'http://w3id.org/glosis/model/codelists/coatingNatureValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode-MN', 'Manganese', 'http://w3id.org/glosis/model/codelists/coatingNatureValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode-PF', 'Pressure faces', 'http://w3id.org/glosis/model/codelists/coatingNatureValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode-S', 'Sesquioxides', 'http://w3id.org/glosis/model/codelists/coatingNatureValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode-SA', 'Sand coatings', 'http://w3id.org/glosis/model/codelists/coatingNatureValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode-SF', 'Shiny faces (as in nitic horizon)', 'http://w3id.org/glosis/model/codelists/coatingNatureValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode-SI', 'Slickensides', 'Slickensides');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode-SL', 'Silica (opal)', 'http://w3id.org/glosis/model/codelists/coatingNatureValueCode');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode-SN', 'Slickensides', 'Slickensides');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode-SP', 'Slickensides', 'Slickensides');
-INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingNatureValueCode-ST', 'Silt coatings', 'http://w3id.org/glosis/model/codelists/coatingNatureValueCode');
-*/
-
+--=============================================================================================================
+--=============================================================================================================
 -- Coded values for properties
 -- CODELIST GLOSIS
-
+--=============================================================================================================
+--=============================================================================================================
 
 INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/weatherConditionsValueCode', 'weatherConditionsValueCode', 'Category');
 INSERT INTO "codelist" (id, label, collection) VALUES ('http://w3id.org/glosis/model/codelists/coatingAbundanceValueCode', 'coatingAbundanceValueCode', 'Category');

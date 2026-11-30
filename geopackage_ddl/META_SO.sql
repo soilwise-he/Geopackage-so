@@ -1,6 +1,6 @@
 ---
 -- title: "Howto: Defining metadata for the fields in the GeoPackage template for INSPIRE Soil data"
--- date: 02/12/2025
+-- date: 27/11/2026
 -- author: Andrea Lachi - andrea.lachi@crea.gov.it
 ---
 
@@ -47,24 +47,8 @@ INSERT INTO gpkg_extensions (table_name, column_name, extension_name, definition
 -- Used for describing individual fields.
 -------------------------------------------------------------------------------
 
--------------------------------------------------------------------------------
--- Already created for inserting MIME type JSON in DDL_SO.sql
--------------------------------------------------------------------------------
-/*
-CREATE TABLE gpkg_data_columns (
-  table_name TEXT NOT NULL,
-  column_name TEXT NOT NULL,
-  name TEXT,
-  title TEXT,
-  description TEXT,
-  mime_type TEXT,
-  constraint_name TEXT,
-  CONSTRAINT pk_gdc PRIMARY KEY (table_name, column_name),
-  CONSTRAINT gdc_tn UNIQUE (table_name, name)
-);
-*/
 
--- non si usa ma mettere
+
 CREATE TABLE gpkg_data_column_constraints (
   constraint_name TEXT NOT NULL,
   constraint_type TEXT NOT NULL, -- 'range' | 'enum' | 'glob'
@@ -97,13 +81,13 @@ INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description
 
 -- SOIL PLOT --
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilplot', 'id', 'Id', 'Identifier', 'Primary Key of the Table.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilplot', 'guid ', 'Guid', 'Guid', 'Universally unique identifier.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilplot', 'inspireid_localid ', 'Inspire Id Local Id', 'Inspire Id Local Id', 'A local identifier, assigned by the data provider. The local identifier is unique within the namespace, that is no other spatial object carries the same unique identifier.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilplot', 'inspireid_namespace ', 'Inspire Id Namespace', 'Inspire Id Namespace', 'Namespace uniquely identifying the data source of the spatial object.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilplot', 'inspireid_versionid ', 'Inspire Id Version Id', 'Inspire Id Version Id', 'The identifier of the particular version of the spatial object, with a maximum length of 25 characters. If the specification of a spatial object type with an external object identifier includes life-cycle information, the version identifier is used to distinguish between the different versions of a spatial object. Within the set of all versions of a spatial object, the version identifier is unique.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilplot', 'soilplottype ', 'Soil Plot Type ', 'Soil Plot Type ', 'Gives information on what kind of plot the observation of the soil is made on.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilplot', 'beginlifespanversion ', 'Begin Lifespan Version', 'Begin Lifespan Version', 'Date and time at which this version of the spatial object was inserted or changed in the spatial data set.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilplot', 'endlifespanversion ', 'End Lifespan Version', 'End Lifespan Version', 'Date and time at which this version of the spatial object was superseded or retired in the spatial data set.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilplot', 'guid', 'Guid', 'Guid', 'Universally unique identifier.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilplot', 'inspireid_localid', 'Inspire Id Local Id', 'Inspire Id Local Id', 'A local identifier, assigned by the data provider. The local identifier is unique within the namespace, that is no other spatial object carries the same unique identifier.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilplot', 'inspireid_namespace', 'Inspire Id Namespace', 'Inspire Id Namespace', 'Namespace uniquely identifying the data source of the spatial object.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilplot', 'inspireid_versionid', 'Inspire Id Version Id', 'Inspire Id Version Id', 'The identifier of the particular version of the spatial object, with a maximum length of 25 characters. If the specification of a spatial object type with an external object identifier includes life-cycle information, the version identifier is used to distinguish between the different versions of a spatial object. Within the set of all versions of a spatial object, the version identifier is unique.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilplot', 'soilplottype', 'Soil Plot Type ', 'Soil Plot Type ', 'Gives information on what kind of plot the observation of the soil is made on.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilplot', 'beginlifespanversion', 'Begin Lifespan Version', 'Begin Lifespan Version', 'Date and time at which this version of the spatial object was inserted or changed in the spatial data set.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilplot', 'endlifespanversion', 'End Lifespan Version', 'End Lifespan Version', 'Date and time at which this version of the spatial object was superseded or retired in the spatial data set.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilplot', 'locatedon', 'Located On', 'Located On', 'Foreign key to the SoilSite table, guid field.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilplot', 'soilplotlocation', 'Soil Plot Location', 'Soil Plot Location', 'Geometry.', null, null);
 
@@ -134,8 +118,8 @@ INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description
 
 -- IS DERIVED FROM --
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('isderivedfrom', 'id', 'Id', 'Identifier', 'Primary Key of the Table.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('isderivedfrom', 'guid_base', 'Base Id', 'Base Id', 'Foreign key to the SoilProfile table, guid field. - Observed Soil Profile.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('isderivedfrom', 'guid_related', 'Related Id', 'Related Id', 'Foreign key to the SoilProfile table, guid field. - Derived Soil Profile.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('isderivedfrom', 'guid_base', 'Base Id', 'Base Id', 'Foreign key to the SoilProfile table, guid field. - Derived Soil Profile.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('isderivedfrom', 'guid_related', 'Related Id', 'Related Id', 'Foreign key to the SoilProfile table, guid field. - Observed  Soil Profile.', null, null);
 
 --SOIL BODY --
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilbody', 'id', 'Id', 'Identifier', 'Primary Key of the Table.', null, null);
@@ -150,15 +134,15 @@ INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description
 --SOIL BODY GEOM --
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilbody_geom', 'id', 'Id', 'Identifier', 'Primary Key of the Table.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilbody_geom', 'guid', 'Guid', 'Guid', 'Universally unique identifier.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilbody_geom', 'guid_soilbody', 'Id Soil Body', 'Id Soil Body', 'Foreign key to the SoilBody table.', '', null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilbody_geom', 'geom', 'Geom', 'Geom', 'Geometry.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilbody_geom', 'guid_soilbody', 'Id Soil Body', 'Id Soil Body', 'Foreign key to the SoilBody table.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilbody_geom', 'geometry', 'geometry', 'Geometry', 'SoilBody Polygon geometry.', null, null);
 
 --DERIVED PROFILE PRESENCE IN SOIL BODY --
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('derivedprofilepresenceinsoilbody', 'id', 'Id', 'Identifier', 'Primary Key of the Table.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('derivedprofilepresenceinsoilbody', 'guid_soilbody', 'Id Soil Body', 'Id Soil Body', 'Foreign key to the SoilBody table.', ' ', null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('derivedprofilepresenceinsoilbody', 'guid_soilprofile', 'Id Soil Profile', 'Id Soil Profile', 'Foreign key to the SoilProfile table, guid field.', ' ', null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('derivedprofilepresenceinsoilbody', 'lowervalue', 'Lower Value', 'Lower Value', 'Upper value.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('derivedprofilepresenceinsoilbody', 'uppervalue', 'Upper Value', 'Upper Value', 'Lower value.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('derivedprofilepresenceinsoilbody', 'guid_soilbody', 'Id Soil Body', 'Id Soil Body', 'Foreign key to the SoilBody table.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('derivedprofilepresenceinsoilbody', 'guid_soilprofile', 'Id Soil Profile', 'Id Soil Profile', 'Foreign key to the SoilProfile table, guid field.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('derivedprofilepresenceinsoilbody', 'lowervalue', 'Lower Value', 'Lower Value', 'Lower Value.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('derivedprofilepresenceinsoilbody', 'uppervalue', 'Upper Value', 'Upper Value', 'Upper Value.', null, null);
 
 --SOIL DERIVED OBJECT-- 
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilderivedobject', 'id', 'Id', 'Identifier', 'Primary Key of the Table.', null, null);
@@ -166,13 +150,19 @@ INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilderivedobject', 'inspireid_localid', 'Inspire Id Local Id', 'Inspire Id Local Id', 'A local identifier, assigned by the data provider. The local identifier is unique within the namespace, that is no other spatial object carries the same unique identifier.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilderivedobject', 'inspireid_namespace', 'Inspire Id Namespace', 'Inspire Id Namespace', 'Namespace uniquely identifying the data source of the spatial object.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilderivedobject', 'inspireid_versionid', 'Inspire Id Version Id', 'Inspire Id Version Id', 'The identifier of the particular version of the spatial object, with a maximum length of 25 characters. If the specification of a spatial object type with an external object identifier includes life-cycle information, the version identifier is used to distinguish between the different versions of a spatial object. Within the set of all versions of a spatial object, the version identifier is unique.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilderivedobject', 'accessuri', 'Access Uri', 'Access Uri', 'SoilDerivedObject URI.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilderivedobject', 'geometry', 'Geometry.', 'Geometry.', 'Geometry.', null, null);
+--INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilderivedobject', 'accessuri', 'Access Uri', 'Access Uri', 'SoilDerivedObject URI.', null, null);
+--INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilderivedobject', 'geometry', 'Geometry.', 'Geometry.', 'Geometry.', null, null);
+
+--SOIL DERIVED OBJECT GEOM --
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilderivedobject_geom', 'id', 'Id', 'Identifier', 'Primary Key of the Table.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilderivedobject_geom', 'guid', 'Guid', 'Guid', 'Universally unique identifier.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilderivedobject_geom', 'geometry', 'Geometry', 'Geometry', 'Soilderivedobject MultiPolygon geometry.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('soilderivedobject_geom', 'guid_soilderivedobject', 'Id Soil Derived Object', 'Id Soil Derived Object', 'Foreign key to the Id Soilderivedobject table.', null, null);
 
 --IS BASED ON OBSERVED SOIL PROFILE--
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('isbasedonobservedsoilprofile', 'id', 'Id', 'Identifier', 'Primary Key of the Table.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('isbasedonobservedsoilprofile', 'guid_soilderivedobject', 'Id Soil Derived Object', 'Id Soil Derived Object', 'Foreign key to the SoilDerivedObject table, guid field.', ' ', null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('isbasedonobservedsoilprofile', 'guid_soilprofile', 'Id Soil Profile', 'Id Soil Profile', 'Foreign key to the SoilProfile table, guid field.', '', null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('isbasedonobservedsoilprofile', 'guid_soilderivedobject', 'Id Soil Derived Object', 'Id Soil Derived Object', 'Foreign key to the SoilDerivedObject table, guid field.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('isbasedonobservedsoilprofile', 'guid_soilprofile', 'Id Soil Profile', 'Id Soil Profile', 'Foreign key to the SoilProfile table, guid field.', null, null);
 
 --IS BASED ON SOIL BODY--
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('isbasedonsoilbody', 'id', 'Id', 'Identifier', 'Primary Key of the Table.', null, null);
@@ -191,23 +181,17 @@ INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('profileelement', 'inspireid_namespace', 'Inspire Id Namespace', 'Inspire Id Namespace', 'Namespace uniquely identifying the data source of the spatial object.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('profileelement', 'inspireid_versionid', 'Inspire Id Version Id', 'Inspire Id Version Id', 'The identifier of the particular version of the spatial object, with a maximum length of 25 characters. If the specification of a spatial object type with an external object identifier includes life-cycle information, the version identifier is used to distinguish between the different versions of a spatial object. Within the set of all versions of a spatial object, the version identifier is unique.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('profileelement', 'profileelementdepthrange_uppervalue', 'Profile Element Depth Range Upper Value', 'Profile Element Depth Range Upper Value', 'Upper depth of the profile element (layer or horizon) measured from the surface of a soil profile (in cm).', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('profileelement', 'profileelementdepthrange_lowervalue', 'Profile Element Depth Aange Lower Value', 'Profile Element Depth Aange Lower Value', 'Lower depth of the profile element (layer or horizon) measured from the surface of a soil profile (in cm).', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('profileelement', 'profileelementdepthrange_lowervalue', 'Profile Element Depth Range Lower Value', 'Profile Element Depth Range Lower Value', 'Lower depth of the profile element (layer or horizon) measured from the surface of a soil profile (in cm).', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('profileelement', 'beginlifespanversion', 'Begin Lifespan Version', 'Begin Lifespan Version', 'Date and time at which this version of the spatial object was inserted or changed in the spatial data set.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('profileelement', 'endlifespanversion', 'End Lifespan Version', 'End Lifespan Version', 'Date and time at which this version of the spatial object was superseded or retired in the spatial data set.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('profileelement', 'layertype', 'Layer Type', 'Layer Type', 'Assignation of a layer according to the concept that fits its kind.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('profileelement', 'layerrocktype', 'Layer Rock Type', 'Layer Rock Type', 'Type of the material in which the layer developed.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('profileelement', 'layergenesisprocess', 'Layer Genesis Process', 'Layer Genesis Process', 'Last non-pedogenic process (geologic or anthropogenic) that coined the material composition and internal structure of the layer.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('profileelement', 'layergenesisenviroment', 'Layer Genesis Enviroment', 'Layer Genesis Enviroment', 'Setting in which the last non-pedogenic process (geologic or anthropogenic) that coined the material composition and internal structure of the layer took place.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('profileelement', 'layergenesisprocessstate', 'Layer Genesisp Pocess State', 'Layer Genesisp Pocess State', 'Indication whether the process specified in layerGenesisProcess is on-going or seized in the past.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('profileelement', 'layergenesisprocessstate', 'Layer Genesis Process State', 'Layer Genesis Process State', 'Indication whether the process specified in layerGenesisProcess is on-going or seized in the past.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('profileelement', 'profileelementtype', 'Profile Element Type', 'Profile Element Type', 'Boolean value to indicate whether the record is of Horizon or Layer type.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('profileelement', 'ispartof', 'Is Part Of', 'Is Part Of', 'Foreign key to the SoilProfile table, guid field.', ' ', null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('profileelement', 'ispartof', 'Is Part Of', 'Is Part Of', 'Foreign key to the SoilProfile table, guid field.', null, null);
 
---PARTICLE SIZE FRACTION--
---INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('particlesizefractiontype', 'id', 'Id', 'Identifier', 'Primary Key of the Table.', null, null);
---INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('particlesizefractiontype', 'fractioncontent', 'Fraction Content', 'Fraction Content', 'Percentage of the defined fraction.', null, null);
---INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('particlesizefractiontype', 'pariclesize_upper', 'Pariclesize Upper', 'Pariclesize Upper', 'Upper limit of the particle size of the defined fraction (expressed in µm).', null, null);
---INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('particlesizefractiontype', 'pariclesize_lower', 'Pariclesize Lower', 'Pariclesize Lower', 'Lower limit of the particle size of the defined fraction (expressed in µm).', null, null);
---INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('particlesizefractiontype', 'guid_profileelement', 'Id Profile Element', 'Id Profile Element', 'Foreign key to the ProfileElement table, guid field.', '', null);
 
 --FAO HORIZON NOTATION TYPE--
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('faohorizonnotationtype', 'id', 'Id', 'Identifier', 'Primary Key of the Table.', null, null);
@@ -218,10 +202,10 @@ INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('faohorizonnotationtype', 'faohorizonsubordinate_1', 'First Fao Horizon Subordinate', 'First Fao Horizon Subordinate', 'First Designations of subordinate distinctions and features within the master horizons and layers are based on profile characteristics observable in the field and are applied during the description of the soil at the site.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('faohorizonnotationtype', 'faohorizonsubordinate_2', 'Second Fao Horizon Subordinate', 'Second Fao Horizon Subordinate', 'Second Designations of subordinate distinctions and features within the master horizons and layers are based on profile characteristics observable in the field and are applied during the description of the soil at the site.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('faohorizonnotationtype', 'faohorizonsubordinate_3', 'Third Fao Horizon Subordinate', 'Third Fao Horizon Subordinate', 'Third Designations of subordinate distinctions and features within the master horizons and layers are based on profile characteristics observable in the field and are applied during the description of the soil at the site.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('faohorizonnotationtype', 'faohorizonverical', 'Fao Horizon Verical', 'Fao Horizon Verical', 'Order number of the vertical subdivision in the horizon notation.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('faohorizonnotationtype', 'faohorizonvertical', 'Fao Horizon Vertical', 'Fao Horizon Vertical', 'Order number of the vertical subdivision in the horizon notation.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('faohorizonnotationtype', 'faoprime', 'Fao Prime', 'Fao Prime', 'A prime and double prime may be used to connotate master horizon symbol of the lower of two respectively three horizons having identical Arabic-numeral prefixes and letter combinations.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('faohorizonnotationtype', 'isoriginalclassification', 'Is Original Classification', 'Is Original Classification', 'Boolean value to indicate whether the FAO horizon notation was the original notation to describe the horizon.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('faohorizonnotationtype', 'guid_profileelement', 'Id Profile Element', 'Id Profile Element', 'Foreign key to the ProfileElement table,  guid field.', '', null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('faohorizonnotationtype', 'guid_profileelement', 'Id Profile Element', 'Id Profile Element', 'Foreign key to the ProfileElement table,  guid field.', null, null);
 
 --OTHER HORIZON NOTATION TYPE--
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('otherhorizonnotationtype', 'id', 'Id', 'Identifier', 'Primary Key of the Table.', null, null);
@@ -250,18 +234,10 @@ INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('wrbqualifiergroup_profile', 'guid_wrbqualifiergrouptype', 'Id Wrb Qualifier Group Type', 'Id Wrb Qualifier Group Type', 'Foreign key to the WrbqualifierGroupType table, guid field.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('wrbqualifiergroup_profile', 'qualifierposition', 'Qualifier Position', 'Qualifier Position', 'Number to indicate the position of a qualifier with regard to the WRB reference soil group (RSG) it belongs to and with regard to its placement to that (RSG) i.e. as a prefix or a suffix.', null, null);
 
-
 --CODELIST--
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('codelist', 'id', 'Id', 'Identifier', 'Codelist Voice Uri, and Primary Key of the Table.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('codelist', 'label', 'Label', 'Label', 'A word or phrase used to name or describe something, often to identify or classify it.', null, null);
--- INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('codelist', 'definition', 'Definition', 'Definition', 'A clear explanation of the meaning of a word or concept.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('codelist', 'collection', 'Collection', 'Collection', 'Structured set of related elements, which share common characteristics and are managed with unique and persistent identifiers.', null, null);
---INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('codelist', 'collectionset', 'Collection Set', 'Collection Set', 'Set of Collection.', null, null);
--- INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('codelist', 'phenomenon', 'Phenomenon', 'Phenomenon', 'The type of phenomenon it belongs to, whether Chemical, Physical or Biological.', null, null);
--- INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('codelist', 'featuretype_phenomenon', 'Feature Type Phenomenon', 'Feature Type Phenomenon', 'Working field, is the concatenation of the fields "featuretype" and "phenomenon".', null, null);
--- INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('codelist', 'parent', 'Parent', 'Parent', 'Indicates the level of the hierarchically superior codelist to which it belongs.', null, null);
-
-
 
 --DASTREAM --
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'id', 'Id', 'Identifier', 'A unique, read-only attribute that serves as an identifier for the entity.', null, null);
@@ -269,17 +245,15 @@ INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'name', 'Name', 'Name', 'A property provides a label for Datastream entity, commonly a descriptive name.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'definition', 'Definition', 'Definition', 'The URI linking the Datastream to an external definition. Dereferencing this URI SHOULD result in a representation of the definition of the Datastream.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'description', 'Description', 'Description', 'The description of the Datastream entity.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'type', 'Type', 'Type', 'The type attribute defines the type of the result and has the value Quantity.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'type', 'Type', 'Type', 'Type of result produced by the Datastream. Allowed values are Quantity, Category, Boolean, Count and Text.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'codespace', 'Codespace', 'Codespace', 'The codespace defines the reference framework that specifies the set of valid values which can be used as results. It ensures that the meaning of each code is interpreted correctly within a given context.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'code_unitofmeasure', 'FK Unit Of Measure', 'FK Unit Of Measure','Foreign key to the Unit Of Measue table, code field..', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'value_min', 'Minimum Value', 'Minimum Value', 'The minimum value defines the lowest numerical limit allowed within the data domain..', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'code_unitofmeasure', 'FK Unit Of Measure', 'FK Unit Of Measure','Foreign key to the Unit Of Measure table, code field.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'value_min', 'Minimum Value', 'Minimum Value', 'The minimum value defines the lowest numerical limit allowed within the data domain.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'value_max', 'Maximum Value', 'Maximum Value', 'The maximum value defines the highest numerical limit allowed within the data domain.', null, null);
---INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'observedarea', 'Observed Area', 'Observed Area', 'The spatial bounding box of the spatial extent of the Feature that belong to the Observations associated with this Datastream. This is usually generated by the server.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'phenomenontime_start', 'Start of Phenomenon', 'Start of Phenomenon', 'The start date of the temporal interval of the phenomenon times of all observations belonging to this Datastream. This is usually generated by the server.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'phenomenontime_end', 'End of Phenomenon', 'End of Phenomenon', 'The end date of the temporal interval of the phenomenon times of all observations belonging to this Datastream. This is usually generated by the server.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'resulttime_start', 'Result Time Start', 'Result Time End', 'The start date of the temporal interval of the result times of all observations belonging to this Datastream. This is usually generated by the server.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'resulttime_end', 'Result Time End', 'Result Time End', 'The end date of the temporal interval of the result times of all observations belonging to this Datastream. This is usually generated by the server..', null, null);
---INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'idfeature', 'FK Feature', 'FK Feature', 'Foreign key to the Feature  table, id field.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'resulttime_start', 'Result Time Start', 'Result Time Start', 'The start date of the temporal interval of the result times of all observations belonging to this Datastream. This is usually generated by the server.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'resulttime_end', 'Result Time End', 'Result Time End', 'The end date of the temporal interval of the result times of all observations belonging to this Datastream. This is usually generated by the server.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'guid_thing', 'FK Thing', 'FK Thing', 'Foreign key to the Thing table, guid field.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'guid_sensor', 'FK Sensor', 'FK Sensor', 'Foreign key to the Sensor table, guid field.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'guid_observedproperty', 'FK Observed Property', 'FK Observed Property', 'Foreign key to the Observed Property table, guid field.', null, null);
@@ -288,18 +262,15 @@ INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'guid_profileelement', 'FK Feature Profile Element', 'FK Feature Profile Element', 'Foreign key to the Profile Elemen table, guid field.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'guid_soilderivedobject', 'FK Feature Soil Derived Object', 'FK Feature Soil Derived Object', 'Foreign key to the Soil Derived Object table, guid field.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'guid_observingprocedure', 'FK Observing Procedure', 'FK Observing Procedure', 'Foreign key to the Observing Procedure table, guid field.', null, null);
---INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'idfeaturetype', 'FK Feature Type', 'FK Feature Type', 'Foreign key to the Feature Type table, id field.', null, null);
---INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'idfeaturetype', 'FK Feature Type', 'FK Feature Type', 'Foreign key to the Observing Procedure table, id field.', null, null);
---INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'properties', 'Properties', 'Properties', 'A JSON Object containing user-annotated properties as key-value pairs.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('datastream', 'guid_sample', 'FK Sample', 'FK Sample', 'Foreign key to the Sample table, guid field.', null, null);
 
 --OBSERVEDPROPERTY --
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observedproperty', 'id', 'Id', 'Identifier', 'A unique, read-only attribute that serves as an identifier for the entity.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observedproperty', 'guid', 'Guid', 'Guid', 'Universally unique identifier.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observedproperty', 'guid', 'Guid', 'Guid', 'Persistent W3ID URI identifying the ObservedProperty.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observedproperty', 'name', 'Name', 'Name', 'A property provides a label for ObservedProperty entity, commonly a descriptive name.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observedproperty', 'definition', 'Definition', 'Definition', 'The URI of the ObservedProperty. Dereferencing this URI SHOULD result in a representation of the definition of the ObservedProperty. The definition SHOULD be unique in a service.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observedproperty', 'description', 'Description', 'Description', 'A description about the ObservedProperty.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observedproperty', 'source', 'Source', 'Source', 'Indicate the origin of the data. In the case of the insertion of new properties by the user, these will be marked with the label «Local».', null, null);
-
 
 --UNITOFMEASURE --
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('unitofmeasure', 'id', 'Id', 'Identifier', 'A unique, read-only attribute that serves as an identifier for the entity.', null, null);
@@ -316,11 +287,10 @@ INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sensor', 'id', 'Id', 'Identifier', 'A unique, read-only attribute that serves as an identifier for the entity.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sensor', 'guid', 'Guid', 'Guid', 'Universally unique identifier.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sensor', 'name', 'Name', 'Name', 'A property provides a label for Sensor entity, commonly a descriptive name.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sensor', 'definition', 'Definition', 'Definition', 'The URI linking the Thing to an external definition. Dereferencing this URI SHOULD result in a representation of the definition of the Thing.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sensor', 'definition', 'Definition', 'Definition', 'The URI linking the Sensor to an external definition. Dereferencing this URI SHOULD result in a representation of the definition of the Sensor.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sensor', 'description', 'Description', 'Description', 'The description of the Sensor entity.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sensor', 'encodingtype', 'Encoding Type', 'Encoding Type', 'The encoding type of the metadata property. If the metadata field is present, an encodingType must be specified.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sensor', 'metadata', 'Metadata', 'Metadata', 'The detailed description of the Sensor or system. The metadata type is defined by encodingType.', null, null);
---INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sensor', 'properties', 'Properties', 'Properties', 'A JSON Object containing user-annotated properties as key-value pairs.', null, null);
 
 
 --THING --
@@ -329,7 +299,7 @@ INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('thing', 'name', 'Name', 'Name', 'A property provides a label for Thing entity, commonly a descriptive name.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('thing', 'definition', 'Definition', 'Definition', 'The URI linking the Thing to an external definition. Dereferencing this URI SHOULD result in a representation of the definition of the Thing.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('thing', 'description', 'Description', 'Description', 'This is a short description of the corresponding Thing entity.', null, null);
---INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('thing', 'properties', 'Properties', 'Properties', 'A JSON Object containing user-annotated properties as key-value pairs.', null, null);
+
 
 --OBSERVATION --
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observation', 'id', 'Id', 'Identifier', 'A unique, read-only attribute that serves as an identifier for the entity.', null, null);
@@ -339,26 +309,96 @@ INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observation', 'result_text', 'Result Value as Text', 'Result Value as Text', 'The estimated value of an ObservedProperty from the Observation, when the Type is Category or Text.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observation', 'result_real', 'Result Value as Real', 'Result Value as Real', 'The estimated value of an ObservedProperty from the Observation, when the Type is Quantity or Count.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observation', 'result_boolean', 'Result Value as Boolean', 'Result Value as Boolean', 'The estimated value of an ObservedProperty from the Observation, when the Type is Boolean.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observation', 'resulttime', 'Time or result', 'Time or result', 'The time of the Observation’s result was generated.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observation', 'resulttime', 'Result Time', 'Result Time', 'The time of the Observation’s result was generated.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observation', 'validtime_start', 'Start Time of Validity Period', 'Start Time of Validity Period', 'The start time of the period during which the result may be used.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observation', 'validtime_end', 'End Time of Validity Period', 'End Time of Validity Period', 'The end time of the period during which the result may be used.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observation', 'guid_datastream', 'FK Datastream', 'FK Datastream', 'Foreign key to the Datstream table, guid field.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observation', 'guid_datastream', 'FK Datastream', 'FK Datastream', 'Foreign key to the Datastream table, guid field.', null, null);
+
 
 --OBSERVING PROCEDURE --
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observingprocedure', 'id', 'Id', 'Identifier', 'A unique, read-only attribute that serves as an identifier for the entity.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observingprocedure', 'guid', 'Guid', 'Guid', 'Universally unique identifier.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observingprocedure', 'guid', 'Guid', 'Guid', 'Persistent W3ID URI identifying the ObservingProcedure.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observingprocedure', 'name', 'Name', 'Name', 'A property provides a label for Observing Procedure entity, commonly a descriptive name.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observingprocedure', 'definition', 'Definition', 'Definition', 'The URI linking the Thing to an external definition. Dereferencing this URI SHOULD result in a representation of the definition of the Observing Procedure.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observingprocedure', 'definition', 'Definition', 'Definition', 'The URI linking the ObservingProcedure to an external definition. Dereferencing this URI SHOULD result in a representation of the definition of the ObservingProcedure.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('observingprocedure', 'description', 'Description', 'Description', 'This is a short description of the corresponding Observing Procedure entity.', null, null);
 
 
 --OBSERVED PROCEDURE / OBSERVED PROPERTY --
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('obsprocedure_obsdproperty', 'id', 'Id', 'Identifier', 'A unique, read-only attribute that serves as an identifier for the entity.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('obsprocedure_obsdproperty', 'guid_observingprocedure', 'Id Procedure', 'Id Procedure', 'Foreign key to the  Procedure table, guid field.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('obsprocedure_obsdproperty', 'guid_observedproperty', 'Id Observed Property', 'Id Observed Property', 'Foreign key to the Observed Property table, guid field.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('obsprocedure_obsdproperty', 'guid_observingprocedure', 'W3ID URI of the linked ObservingProcedure.', 'W3ID URI of the linked ObservingProcedure.', 'Foreign key to the  Procedure table, W3ID URI field.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('obsprocedure_obsdproperty', 'guid_observedproperty', 'W3ID URI of the linked ObservedProperty.', 'W3ID URI of the linked ObservedProperty.', 'Foreign key to the Observed Property table, W3ID URI field.', null, null);
 
 --OBSERVED PROCEDURE / SENSOR --
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('obsprocedure_sensor', 'id', 'Id', 'Identifier', 'A unique, read-only attribute that serves as an identifier for the entity.', null, null);
 INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('obsprocedure_sensor', 'guid_observingprocedure', 'Id Procedure', 'Id Procedure', 'Foreign key to the  Procedure table, guid field.', null, null);
-INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('obsprocedure_sensor', 'isensor', 'Id Sensor', 'Id Sensor', 'Foreign key to the Observed Sensor table, guid field.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('obsprocedure_sensor', 'guid_sensor', 'Id Sensor', 'Id Sensor', 'Foreign key to the Observed Sensor table, guid field.', null, null);
 
+-- SAMPLER
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sampler', 'id', 'Id', 'Identifier', 'Primary key of the table.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sampler', 'guid', 'Guid', 'Guid', 'Universally unique identifier of the sampler.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sampler', 'name', 'Name', 'Name', 'Human-readable name of the sampler used to collect the sample.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sampler', 'definition', 'Definition', 'Definition', 'URI that uniquely identifies or defines the sampler.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sampler', 'description', 'Description', 'Description', 'Human-readable description of the sampler, including relevant characteristics or intended use.', null, null);
+
+
+-- SAMPLING PROCEDURE
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sampling_procedure', 'id', 'Id', 'Identifier', 'Primary key of the table.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sampling_procedure', 'guid', 'Guid', 'Guid', 'Universally unique identifier of the sampling procedure.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sampling_procedure', 'name', 'Name', 'Name', 'Human-readable name of the procedure used to collect the sample.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sampling_procedure', 'definition', 'Definition', 'Definition', 'URI that uniquely identifies or defines the sampling procedure.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sampling_procedure', 'description', 'Description', 'Description', 'Human-readable description of the procedure used to collect the sample from the sampled feature.', null, null);
+
+
+-- SAMPLE
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sample', 'id', 'Id', 'Identifier', 'Primary key of the table.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sample', 'guid', 'Guid', 'Guid', 'Universally unique identifier of the sample.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sample', 'name', 'Name', 'Name', 'A property provides a label for Sample entity, commonly a descriptive name.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sample', 'sampledepthrange_uppervalue', 'Sample Depth Range Upper Value', 'Sample Depth Range Upper Value', 'Upper boundary of the depth interval from which the soil sample was collected, expressed as a positive depth measured downward from the soil surface.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sample', 'sampledepthrange_lowervalue', 'Sample Depth Range Lower Value', 'Sample Depth Range Lower Value', 'Lower boundary of the depth interval from which the soil sample was collected, expressed as a positive depth measured downward from the soil surface.', null, null);
+
+
+-- SAMPLING
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sampling', 'id', 'Id', 'Identifier', 'Primary key of the table.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sampling', 'guid', 'Guid', 'Guid', 'Universally unique identifier of the sampling activity.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sampling', 'samplingtime', 'Sampling Time', 'Sampling Time', 'Date and time at which the soil material was collected during the sampling activity.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sampling', 'locatedon', 'Located On', 'Located On', 'Foreign key to the SoilPlot on which the sampling activity was carried out. It is mutually exclusive with Guid Profile Element.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sampling', 'guid_sample', 'Guid Sample', 'Sample', 'Foreign key to the sample produced by the sampling activity.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sampling', 'guid_sampler', 'Guid Sampler', 'Sampler', 'Foreign key to the sampler used during the sampling activity.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sampling', 'guid_sampling_procedure', 'Guid Sampling Procedure', 'Sampling Procedure', 'Foreign key to the procedure used to collect the sample.', null, null);
+INSERT INTO gpkg_data_columns (table_name, column_name, name, title, description, mime_type, constraint_name) VALUES ('sampling', 'guid_profileelement', 'Guid Profile Element', 'Profile Element', 'Foreign key to the ProfileElement from which the sample was collected. It is mutually exclusive with Located On.', null, null);
+
+
+
+UPDATE gpkg_contents SET identifier = 'Soil Sites', description = 'Areas or locations where soil investigations are carried out and for which soil information is collected. A SoilSite may contain one or more SoilPlots.' WHERE table_name = 'soilsite';
+UPDATE gpkg_contents SET identifier = 'Soil Plots', description = 'Locations of specific soil investigations. A SoilPlot identifies the spatial position where an observed SoilProfile or a soil Sample is associated with a SoilSite.' WHERE table_name = 'soilplot';
+UPDATE gpkg_contents SET identifier = 'Soil Profiles', description = 'Vertical representations of the soil composed of horizons or layers. A SoilProfile may be observed at a SoilPlot or derived from one or more observed profiles.' WHERE table_name = 'soilprofile';
+UPDATE gpkg_contents SET identifier = 'Other Soil Names', description = 'Alternative soil names assigned to a SoilProfile according to a classification scheme other than the principal WRB classification.' WHERE table_name = 'othersoilnametype';
+UPDATE gpkg_contents SET identifier = 'Derived Profile Sources', description = 'Associations linking a derived SoilProfile to the observed SoilProfiles from which it was derived.' WHERE table_name = 'isderivedfrom';
+UPDATE gpkg_contents SET identifier = 'Samplers', description = 'Instruments, devices or sampling entities used to collect soil Samples.' WHERE table_name = 'sampler';
+UPDATE gpkg_contents SET identifier = 'Sampling Procedures', description = 'Procedures or methods used to collect soil Samples from a SoilPlot or from a layer or horizon within a SoilProfile.' WHERE table_name = 'sampling_procedure';
+UPDATE gpkg_contents SET identifier = 'Soil Samples', description = 'Physical samples of soil material collected during a Sampling activity, optionally identified by an INSPIRE identifier and a depth interval.' WHERE table_name = 'sample';
+UPDATE gpkg_contents SET identifier = 'Sampling Activities', description = 'Activities that produce soil Samples and link each Sample to its Sampling Procedure, Sampler and sampling location, represented by either a SoilPlot or a ProfileElement.' WHERE table_name = 'sampling';
+UPDATE gpkg_contents SET identifier = 'Soil Bodies', description = 'Delineated parts of the soil cover that are relatively homogeneous with regard to specified soil properties or classification criteria and are represented by one or more geometries.' WHERE table_name = 'soilbody';
+UPDATE gpkg_contents SET identifier = 'Soil Body Geometries', description = 'MultiPolygon geometries representing the spatial extent of SoilBody objects.' WHERE table_name = 'soilbody_geom';
+UPDATE gpkg_contents SET identifier = 'Derived Profile Presence in Soil Bodies', description = 'Associations describing the presence or proportion of a derived SoilProfile within a SoilBody, including lower and upper percentage estimates.' WHERE table_name = 'derivedprofilepresenceinsoilbody';
+UPDATE gpkg_contents SET identifier = 'Soil Derived Objects', description = 'Non-directly observed soil objects derived from soil data and represented by point, line or polygon geometries through separate geometry records.' WHERE table_name = 'soilderivedobject';
+UPDATE gpkg_contents SET identifier = 'Soil Derived Object Geometries', description = 'MultiPolygon geometries associated with SoilDerivedObject records.' WHERE table_name = 'soilderivedobject_geom';
+UPDATE gpkg_contents SET identifier = 'Soil Derived Object Profile Sources', description = 'Associations linking a SoilDerivedObject to the observed SoilProfiles on which the derived object is based.' WHERE table_name = 'isbasedonobservedsoilprofile';
+UPDATE gpkg_contents SET identifier = 'Soil Derived Object Soil Body Sources', description = 'Associations linking a SoilDerivedObject to the SoilBodies on which the derived object is based.' WHERE table_name = 'isbasedonsoilbody';
+UPDATE gpkg_contents SET identifier = 'Soil Derived Object Dependencies', description = 'Associations linking a SoilDerivedObject to other SoilDerivedObjects used as source objects.' WHERE table_name = 'isbasedonsoilderivedobject';
+UPDATE gpkg_contents SET identifier = 'Profile Elements', description = 'Horizons or layers forming part of a SoilProfile, described by their depth interval, element type and, for layers, genesis and lithological characteristics.' WHERE table_name = 'profileelement';
+UPDATE gpkg_contents SET identifier = 'FAO Horizon Notations', description = 'FAO horizon designations associated with ProfileElements of type horizon, including master symbols, subordinate symbols, discontinuities, vertical subdivisions and prime symbols.' WHERE table_name = 'faohorizonnotationtype';
+UPDATE gpkg_contents SET identifier = 'Other Horizon Notations', description = 'Horizon notations defined according to classification systems other than the FAO horizon notation.' WHERE table_name = 'otherhorizonnotationtype';
+UPDATE gpkg_contents SET identifier = 'Other Horizon Notation Relations', description = 'Associations between ProfileElements of type horizon and their alternative horizon notations.' WHERE table_name = 'otherhorizon_profileelement';
+UPDATE gpkg_contents SET identifier = 'WRB Qualifier Groups', description = 'WRB qualifier groups used for soil classification, including qualifier placement, qualifier, optional specifiers and the applicable WRB version.' WHERE table_name = 'wrbqualifiergrouptype';
+UPDATE gpkg_contents SET identifier = 'Soil Profile WRB Qualifiers', description = 'Ordered associations between SoilProfiles and WRB qualifier groups used in their classification.' WHERE table_name = 'wrbqualifiergroup_profile';
+UPDATE gpkg_contents SET identifier = 'Datastreams', description = 'Collections of Observations sharing the same ObservedProperty, Sensor, result type, unit or codespace and, optionally, ObservingProcedure and feature of interest.' WHERE table_name = 'datastream';
+UPDATE gpkg_contents SET identifier = 'Units of Measure', description = 'Units used for numeric observation results, including UCUM codes, symbols, QUDT mappings and conversion parameters to a base QUDT unit.' WHERE table_name = 'unitofmeasure';
+UPDATE gpkg_contents SET identifier = 'Observed Properties', description = 'Phenomena or properties observed or measured in soil-related Observations, identified by persistent W3ID URIs and described by human-readable labels and definitions.' WHERE table_name = 'observedproperty';
+UPDATE gpkg_contents SET identifier = 'Sensors', description = 'Instruments, systems or processes that implement an observing procedure and generate observation results, with optional metadata and user-defined properties.' WHERE table_name = 'sensor';
+UPDATE gpkg_contents SET identifier = 'Things', description = 'Physical or conceptual entities associated with Datastreams and described by a name, definition, description and user-defined properties.' WHERE table_name = 'thing';
+UPDATE gpkg_contents SET identifier = 'Observations', description = 'Individual results produced for an ObservedProperty within a Datastream, including phenomenon time, result time, validity period and a typed result value.' WHERE table_name = 'observation';
+UPDATE gpkg_contents SET identifier = 'Observing Procedures', description = 'Methods, protocols or procedures used to generate soil Observations, identified by persistent W3ID URIs.' WHERE table_name = 'observingprocedure';
+UPDATE gpkg_contents SET identifier = 'Observing Procedure and Observed Property Relations', description = 'Allowed associations between ObservingProcedures and the ObservedProperties that they can determine.' WHERE table_name = 'obsprocedure_obsdproperty';
+UPDATE gpkg_contents SET identifier = 'Observing Procedure and Sensor Relations', description = 'Associations between ObservingProcedures and the Sensors or systems that implement them.' WHERE table_name = 'obsprocedure_sensor';
+UPDATE gpkg_contents SET identifier = 'Code Lists', description = 'Controlled vocabulary entries used by the GeoPackage, organised into named collections and represented by persistent identifiers and human-readable labels.' WHERE table_name = 'codelist';
