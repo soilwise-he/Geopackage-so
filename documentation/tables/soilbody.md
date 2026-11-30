@@ -1,11 +1,8 @@
 # Soil Body
 ## Definition
 
-> “*Part of the soil cover that is delineated and that is homogeneous with regard to certain soil
-properties and/or spatial patterns. The soils present in the soil body are characterized by
-one or more derived soil profiles that are found together in the area specified by the
-"geometry" attribute of the SoilBody.*”[^1]
-
+>"*Part of the soil cover that is delineated and homogeneous with regard to certain soil properties and/or spatial patterns. The soils present in the SoilBody are characterized by one or more derived soil profiles.*" [^1] 
+A SoilBody can be represented at different spatial scales through multiple `SoilBody_geom` tables linked to the same `SoilBody` record, with each table containing geometries for a specific scale of representation.
 
 [^1]: European Commission – Joint Research Centre (JRC),  
 **INSPIRE Data Specification on Soil – Technical Guidelines**,  
