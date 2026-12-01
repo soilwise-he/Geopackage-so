@@ -79,7 +79,7 @@ These tooltips provide concise, context‑specific descriptions ① of the attri
 
 
 >[!TIP]
->For more details, refer to the official QGIS [documentation](https://docs.qgis.org/3.44/en/docs/user_manual/working_with_vector/attribute_table.html)
+>For more details, refer to the official QGIS [documentation](https://docs.qgis.org/4.4/en/docs/user_manual/working_with_vector/attribute_table.html)
 
 
 
