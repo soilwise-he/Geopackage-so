@@ -1,815 +1,815 @@
 <!DOCTYPE model>
 <Option type="Map">
-  <Option type="Map" name="children">
-    <Option type="Map" name="native:extractbyexpression_1">
-      <Option value="true" type="bool" name="active"/>
+  <Option name="children" type="Map">
+    <Option name="native:extractbyexpression_1" type="Map">
+      <Option name="active" type="bool" value="true"/>
       <Option name="alg_config"/>
-      <Option value="native:extractbyexpression" type="QString" name="alg_id"/>
-      <Option value="" type="QString" name="color"/>
-      <Option type="Map" name="comment">
-        <Option value="" type="QString" name="color"/>
-        <Option value="" type="QString" name="component_description"/>
-        <Option value="60" type="double" name="component_height"/>
-        <Option value="380" type="double" name="component_pos_x"/>
-        <Option value="270" type="double" name="component_pos_y"/>
-        <Option value="100" type="double" name="component_width"/>
-        <Option value="true" type="bool" name="outputs_collapsed"/>
-        <Option value="true" type="bool" name="parameters_collapsed"/>
+      <Option name="alg_id" type="QString" value="native:extractbyexpression"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value=""/>
+        <Option name="component_description" type="QString" value=""/>
+        <Option name="component_height" type="double" value="60"/>
+        <Option name="component_pos_x" type="double" value="380"/>
+        <Option name="component_pos_y" type="double" value="270"/>
+        <Option name="component_width" type="double" value="100"/>
+        <Option name="outputs_collapsed" type="bool" value="false"/>
+        <Option name="parameters_collapsed" type="bool" value="false"/>
       </Option>
-      <Option value="SELECT_DATASTREAM" type="QString" name="component_description"/>
-      <Option value="30" type="double" name="component_height"/>
-      <Option value="130" type="double" name="component_pos_x"/>
-      <Option value="285" type="double" name="component_pos_y"/>
-      <Option value="200" type="double" name="component_width"/>
+      <Option name="component_description" type="QString" value="SELECT_DATASTREAM"/>
+      <Option name="component_height" type="double" value="30"/>
+      <Option name="component_pos_x" type="double" value="130"/>
+      <Option name="component_pos_y" type="double" value="285"/>
+      <Option name="component_width" type="double" value="200"/>
       <Option name="dependencies"/>
-      <Option value="native:extractbyexpression_1" type="QString" name="id"/>
+      <Option name="id" type="QString" value="native:extractbyexpression_1"/>
       <Option name="outputs"/>
-      <Option value="true" type="bool" name="outputs_collapsed"/>
-      <Option value="true" type="bool" name="parameters_collapsed"/>
-      <Option type="Map" name="params">
-        <Option type="List" name="EXPRESSION">
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="EXPRESSION" type="List">
           <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="&quot;guid_observedproperty&quot; = '09b9f784-0bee-49ee-aaae-9320e0e258f6' and &quot;guid_observingprocedure&quot; = '9c6f5f47-352e-463b-9c4e-6320a154040a' " type="QString" name="static_value"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="&quot;guid_observedproperty&quot; = 'http://w3id.org/glosis/model/codelists/physioChemicalPropertyCode-Carorg' and &quot;guid_observingprocedure&quot; = 'http://w3id.org/glosis/model/procedure/carbonOrganicProcedure-OrgC_wc-cro3-walkleyblack' "/>
           </Option>
         </Option>
-        <Option type="List" name="INPUT">
+        <Option name="INPUT" type="List">
           <Option type="Map">
-            <Option value="'datastream'" type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
+            <Option name="expression" type="QString" value="'datastream'"/>
+            <Option name="source" type="int" value="3"/>
           </Option>
         </Option>
       </Option>
     </Option>
-    <Option type="Map" name="native:extractbyexpression_2">
-      <Option value="true" type="bool" name="active"/>
+    <Option name="native:extractbyexpression_2" type="Map">
+      <Option name="active" type="bool" value="true"/>
       <Option name="alg_config"/>
-      <Option value="native:extractbyexpression" type="QString" name="alg_id"/>
-      <Option value="" type="QString" name="color"/>
-      <Option type="Map" name="comment">
-        <Option value="178,223,138,255,rgb:0.6980392,0.8745098,0.5411765,1" type="QString" name="color"/>
-        <Option value="INPUT Profile Element " type="QString" name="component_description"/>
-        <Option value="30" type="double" name="component_height"/>
-        <Option value="465" type="double" name="component_pos_x"/>
-        <Option value="135" type="double" name="component_pos_y"/>
-        <Option value="150" type="double" name="component_width"/>
-        <Option value="true" type="bool" name="outputs_collapsed"/>
-        <Option value="true" type="bool" name="parameters_collapsed"/>
+      <Option name="alg_id" type="QString" value="native:extractbyexpression"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="178,223,138,255,rgb:0.6980392,0.8745098,0.5411765,1"/>
+        <Option name="component_description" type="QString" value="INPUT Profile Element "/>
+        <Option name="component_height" type="double" value="30"/>
+        <Option name="component_pos_x" type="double" value="465"/>
+        <Option name="component_pos_y" type="double" value="135"/>
+        <Option name="component_width" type="double" value="150"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
       </Option>
-      <Option value="Max 30 cm + intersect" type="QString" name="component_description"/>
-      <Option value="30" type="double" name="component_height"/>
-      <Option value="130" type="double" name="component_pos_x"/>
-      <Option value="135" type="double" name="component_pos_y"/>
-      <Option value="200" type="double" name="component_width"/>
+      <Option name="component_description" type="QString" value="Max 30 cm + intersect"/>
+      <Option name="component_height" type="double" value="30"/>
+      <Option name="component_pos_x" type="double" value="130"/>
+      <Option name="component_pos_y" type="double" value="135"/>
+      <Option name="component_width" type="double" value="200"/>
       <Option name="dependencies"/>
-      <Option value="native:extractbyexpression_2" type="QString" name="id"/>
+      <Option name="id" type="QString" value="native:extractbyexpression_2"/>
       <Option name="outputs"/>
-      <Option value="true" type="bool" name="outputs_collapsed"/>
-      <Option value="false" type="bool" name="parameters_collapsed"/>
-      <Option type="Map" name="params">
-        <Option type="List" name="EXPRESSION">
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="false"/>
+      <Option name="params" type="Map">
+        <Option name="EXPRESSION" type="List">
           <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="&quot;profileelementdepthrange_uppervalue&quot; &lt; 30&#xd;&#xa;AND&#xd;&#xa;&quot;profileelementdepthrange_lowervalue&quot; > 0&#xd;&#xa;" type="QString" name="static_value"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="&quot;profileelementdepthrange_uppervalue&quot; &lt; 30&#xd;&#xa;AND&#xd;&#xa;&quot;profileelementdepthrange_lowervalue&quot; > 0&#xd;&#xa;"/>
           </Option>
         </Option>
-        <Option type="List" name="INPUT">
+        <Option name="INPUT" type="List">
           <Option type="Map">
-            <Option value="'profileelement'" type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
+            <Option name="expression" type="QString" value="'profileelement'"/>
+            <Option name="source" type="int" value="3"/>
           </Option>
         </Option>
       </Option>
     </Option>
-    <Option type="Map" name="native:fieldcalculator_1">
-      <Option value="true" type="bool" name="active"/>
+    <Option name="native:fieldcalculator_1" type="Map">
+      <Option name="active" type="bool" value="true"/>
       <Option name="alg_config"/>
-      <Option value="native:fieldcalculator" type="QString" name="alg_id"/>
-      <Option value="" type="QString" name="color"/>
-      <Option type="Map" name="comment">
-        <Option value="" type="QString" name="color"/>
-        <Option value="" type="QString" name="component_description"/>
-        <Option value="60" type="double" name="component_height"/>
-        <Option value="881" type="double" name="component_pos_x"/>
-        <Option value="627" type="double" name="component_pos_y"/>
-        <Option value="100" type="double" name="component_width"/>
-        <Option value="true" type="bool" name="outputs_collapsed"/>
-        <Option value="true" type="bool" name="parameters_collapsed"/>
+      <Option name="alg_id" type="QString" value="native:fieldcalculator"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value=""/>
+        <Option name="component_description" type="QString" value=""/>
+        <Option name="component_height" type="double" value="60"/>
+        <Option name="component_pos_x" type="double" value="881"/>
+        <Option name="component_pos_y" type="double" value="627"/>
+        <Option name="component_width" type="double" value="100"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
       </Option>
-      <Option value="Make oc_part_0_30" type="QString" name="component_description"/>
-      <Option value="30" type="double" name="component_height"/>
-      <Option value="880" type="double" name="component_pos_x"/>
-      <Option value="705" type="double" name="component_pos_y"/>
-      <Option value="200" type="double" name="component_width"/>
+      <Option name="component_description" type="QString" value="Make oc_part_0_30"/>
+      <Option name="component_height" type="double" value="30"/>
+      <Option name="component_pos_x" type="double" value="880"/>
+      <Option name="component_pos_y" type="double" value="705"/>
+      <Option name="component_width" type="double" value="200"/>
       <Option name="dependencies"/>
-      <Option value="native:fieldcalculator_1" type="QString" name="id"/>
+      <Option name="id" type="QString" value="native:fieldcalculator_1"/>
       <Option name="outputs"/>
-      <Option value="true" type="bool" name="outputs_collapsed"/>
-      <Option value="true" type="bool" name="parameters_collapsed"/>
-      <Option type="Map" name="params">
-        <Option type="List" name="FIELD_LENGTH">
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="FIELD_LENGTH" type="List">
           <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="0" type="int" name="static_value"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="int" value="0"/>
           </Option>
         </Option>
-        <Option type="List" name="FIELD_NAME">
+        <Option name="FIELD_NAME" type="List">
           <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="oc_0_30" type="QString" name="static_value"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="oc_0_30"/>
           </Option>
         </Option>
-        <Option type="List" name="FIELD_PRECISION">
+        <Option name="FIELD_PRECISION" type="List">
           <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="3" type="int" name="static_value"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="int" value="3"/>
           </Option>
         </Option>
-        <Option type="List" name="FIELD_TYPE">
+        <Option name="FIELD_TYPE" type="List">
           <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="0" type="int" name="static_value"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="int" value="0"/>
           </Option>
         </Option>
-        <Option type="List" name="FORMULA">
+        <Option name="FORMULA" type="List">
           <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="with_variable(&#xd;&#xa;  'g', &quot;guid_3&quot;,  -- cattura il guid_3 della riga corrente&#xd;&#xa;&#xd;&#xa;  with_variable(&#xd;&#xa;    'w',  -- contributo P E S A T O della riga corrente (tua formula)&#xd;&#xa;    to_real(regexp_replace(coalesce(&quot;result_real&quot;,'0'), ',', '.')) *&#xd;&#xa;    CASE&#xd;&#xa;      -- L = max(0, min(low,30) - max(up,0)) senza greatest/least&#xd;&#xa;      WHEN&#xd;&#xa;        (CASE WHEN &quot;profileelementdepthrange_lowervalue&quot; &lt; 30&#xd;&#xa;              THEN &quot;profileelementdepthrange_lowervalue&quot; ELSE 30 END)&#xd;&#xa;        -&#xd;&#xa;        (CASE WHEN &quot;profileelementdepthrange_uppervalue&quot; > 0&#xd;&#xa;              THEN &quot;profileelementdepthrange_uppervalue&quot; ELSE 0 END)&#xd;&#xa;        &lt; 0&#xd;&#xa;      THEN 0&#xd;&#xa;      ELSE&#xd;&#xa;        (CASE WHEN &quot;profileelementdepthrange_lowervalue&quot; &lt; 30&#xd;&#xa;              THEN &quot;profileelementdepthrange_lowervalue&quot; ELSE 30 END)&#xd;&#xa;        -&#xd;&#xa;        (CASE WHEN &quot;profileelementdepthrange_uppervalue&quot; > 0&#xd;&#xa;              THEN &quot;profileelementdepthrange_uppervalue&quot; ELSE 0 END)&#xd;&#xa;    END&#xd;&#xa;    /&#xd;&#xa;    nullif(&#xd;&#xa;      &quot;profileelementdepthrange_lowervalue&quot; - &quot;profileelementdepthrange_uppervalue&quot;,&#xd;&#xa;      0&#xd;&#xa;    ),&#xd;&#xa;&#xd;&#xa;    with_variable(&#xd;&#xa;      'n',  -- quante righe hanno lo stesso guid_3 = @g&#xd;&#xa;      aggregate(&#xd;&#xa;        @layer,&#xd;&#xa;        'count',&#xd;&#xa;        1,&#xd;&#xa;        &quot;guid_3&quot; = @g&#xd;&#xa;      ),&#xd;&#xa;&#xd;&#xa;      CASE&#xd;&#xa;        WHEN @n = 1&#xd;&#xa;          -- caso GUID_3 UNICO: usa il contributo della riga corrente&#xd;&#xa;          THEN @w&#xd;&#xa;&#xd;&#xa;        ELSE&#xd;&#xa;          -- caso GUID_3 RIPETUTO: media dei contributi pesati del gruppo @g&#xd;&#xa;          aggregate(&#xd;&#xa;            @layer,&#xd;&#xa;            'mean',&#xd;&#xa;            to_real(regexp_replace(coalesce(&quot;result_real&quot;,'0'), ',', '.')) *&#xd;&#xa;            CASE&#xd;&#xa;              WHEN&#xd;&#xa;                (CASE WHEN &quot;profileelementdepthrange_lowervalue&quot; &lt; 30&#xd;&#xa;                      THEN &quot;profileelementdepthrange_lowervalue&quot; ELSE 30 END)&#xd;&#xa;                -&#xd;&#xa;                (CASE WHEN &quot;profileelementdepthrange_uppervalue&quot; > 0&#xd;&#xa;                      THEN &quot;profileelementdepthrange_uppervalue&quot; ELSE 0 END)&#xd;&#xa;                &lt; 0&#xd;&#xa;              THEN 0&#xd;&#xa;              ELSE&#xd;&#xa;                (CASE WHEN &quot;profileelementdepthrange_lowervalue&quot; &lt; 30&#xd;&#xa;                      THEN &quot;profileelementdepthrange_lowervalue&quot; ELSE 30 END)&#xd;&#xa;                -&#xd;&#xa;                (CASE WHEN &quot;profileelementdepthrange_uppervalue&quot; > 0&#xd;&#xa;                      THEN &quot;profileelementdepthrange_uppervalue&quot; ELSE 0 END)&#xd;&#xa;            END&#xd;&#xa;            /&#xd;&#xa;            nullif(&#xd;&#xa;              &quot;profileelementdepthrange_lowervalue&quot; - &quot;profileelementdepthrange_uppervalue&quot;,&#xd;&#xa;              0&#xd;&#xa;            ),&#xd;&#xa;            &quot;guid_3&quot; = @g  -- ★ filtro di gruppo con la variabile @g&#xd;&#xa;          )&#xd;&#xa;      END&#xd;&#xa;    )&#xd;&#xa;  )&#xd;&#xa;)" type="QString" name="static_value"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="with_variable(&#xd;&#xa;  'g', &quot;guid_3&quot;,  -- cattura il guid_3 della riga corrente&#xd;&#xa;&#xd;&#xa;  with_variable(&#xd;&#xa;    'w',  -- contributo P E S A T O della riga corrente (tua formula)&#xd;&#xa;    to_real(regexp_replace(coalesce(&quot;result_real&quot;,'0'), ',', '.')) *&#xd;&#xa;    CASE&#xd;&#xa;      -- L = max(0, min(low,30) - max(up,0)) senza greatest/least&#xd;&#xa;      WHEN&#xd;&#xa;        (CASE WHEN &quot;profileelementdepthrange_lowervalue&quot; &lt; 30&#xd;&#xa;              THEN &quot;profileelementdepthrange_lowervalue&quot; ELSE 30 END)&#xd;&#xa;        -&#xd;&#xa;        (CASE WHEN &quot;profileelementdepthrange_uppervalue&quot; > 0&#xd;&#xa;              THEN &quot;profileelementdepthrange_uppervalue&quot; ELSE 0 END)&#xd;&#xa;        &lt; 0&#xd;&#xa;      THEN 0&#xd;&#xa;      ELSE&#xd;&#xa;        (CASE WHEN &quot;profileelementdepthrange_lowervalue&quot; &lt; 30&#xd;&#xa;              THEN &quot;profileelementdepthrange_lowervalue&quot; ELSE 30 END)&#xd;&#xa;        -&#xd;&#xa;        (CASE WHEN &quot;profileelementdepthrange_uppervalue&quot; > 0&#xd;&#xa;              THEN &quot;profileelementdepthrange_uppervalue&quot; ELSE 0 END)&#xd;&#xa;    END&#xd;&#xa;    /&#xd;&#xa;    nullif(&#xd;&#xa;      &quot;profileelementdepthrange_lowervalue&quot; - &quot;profileelementdepthrange_uppervalue&quot;,&#xd;&#xa;      0&#xd;&#xa;    ),&#xd;&#xa;&#xd;&#xa;    with_variable(&#xd;&#xa;      'n',  -- quante righe hanno lo stesso guid_3 = @g&#xd;&#xa;      aggregate(&#xd;&#xa;        @layer,&#xd;&#xa;        'count',&#xd;&#xa;        1,&#xd;&#xa;        &quot;guid_3&quot; = @g&#xd;&#xa;      ),&#xd;&#xa;&#xd;&#xa;      CASE&#xd;&#xa;        WHEN @n = 1&#xd;&#xa;          -- caso GUID_3 UNICO: usa il contributo della riga corrente&#xd;&#xa;          THEN @w&#xd;&#xa;&#xd;&#xa;        ELSE&#xd;&#xa;          -- caso GUID_3 RIPETUTO: media dei contributi pesati del gruppo @g&#xd;&#xa;          aggregate(&#xd;&#xa;            @layer,&#xd;&#xa;            'mean',&#xd;&#xa;            to_real(regexp_replace(coalesce(&quot;result_real&quot;,'0'), ',', '.')) *&#xd;&#xa;            CASE&#xd;&#xa;              WHEN&#xd;&#xa;                (CASE WHEN &quot;profileelementdepthrange_lowervalue&quot; &lt; 30&#xd;&#xa;                      THEN &quot;profileelementdepthrange_lowervalue&quot; ELSE 30 END)&#xd;&#xa;                -&#xd;&#xa;                (CASE WHEN &quot;profileelementdepthrange_uppervalue&quot; > 0&#xd;&#xa;                      THEN &quot;profileelementdepthrange_uppervalue&quot; ELSE 0 END)&#xd;&#xa;                &lt; 0&#xd;&#xa;              THEN 0&#xd;&#xa;              ELSE&#xd;&#xa;                (CASE WHEN &quot;profileelementdepthrange_lowervalue&quot; &lt; 30&#xd;&#xa;                      THEN &quot;profileelementdepthrange_lowervalue&quot; ELSE 30 END)&#xd;&#xa;                -&#xd;&#xa;                (CASE WHEN &quot;profileelementdepthrange_uppervalue&quot; > 0&#xd;&#xa;                      THEN &quot;profileelementdepthrange_uppervalue&quot; ELSE 0 END)&#xd;&#xa;            END&#xd;&#xa;            /&#xd;&#xa;            nullif(&#xd;&#xa;              &quot;profileelementdepthrange_lowervalue&quot; - &quot;profileelementdepthrange_uppervalue&quot;,&#xd;&#xa;              0&#xd;&#xa;            ),&#xd;&#xa;            &quot;guid_3&quot; = @g  -- ★ filtro di gruppo con la variabile @g&#xd;&#xa;          )&#xd;&#xa;      END&#xd;&#xa;    )&#xd;&#xa;  )&#xd;&#xa;)"/>
           </Option>
         </Option>
-        <Option type="List" name="INPUT">
+        <Option name="INPUT" type="List">
           <Option type="Map">
-            <Option value="native:retainfields_1" type="QString" name="child_id"/>
-            <Option value="OUTPUT" type="QString" name="output_name"/>
-            <Option value="1" type="int" name="source"/>
+            <Option name="child_id" type="QString" value="native:retainfields_1"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
           </Option>
         </Option>
       </Option>
     </Option>
-    <Option type="Map" name="native:joinattributestable_1">
-      <Option value="true" type="bool" name="active"/>
+    <Option name="native:joinattributestable_1" type="Map">
+      <Option name="active" type="bool" value="true"/>
       <Option name="alg_config"/>
-      <Option value="native:joinattributestable" type="QString" name="alg_id"/>
-      <Option value="" type="QString" name="color"/>
-      <Option type="Map" name="comment">
-        <Option value="" type="QString" name="color"/>
-        <Option value="" type="QString" name="component_description"/>
-        <Option value="60" type="double" name="component_height"/>
-        <Option value="858.2037227214377" type="double" name="component_pos_x"/>
-        <Option value="340.3185494223363" type="double" name="component_pos_y"/>
-        <Option value="100" type="double" name="component_width"/>
-        <Option value="true" type="bool" name="outputs_collapsed"/>
-        <Option value="true" type="bool" name="parameters_collapsed"/>
+      <Option name="alg_id" type="QString" value="native:joinattributestable"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value=""/>
+        <Option name="component_description" type="QString" value=""/>
+        <Option name="component_height" type="double" value="60"/>
+        <Option name="component_pos_x" type="double" value="858.2037227214377"/>
+        <Option name="component_pos_y" type="double" value="340.3185494223363"/>
+        <Option name="component_width" type="double" value="100"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
       </Option>
-      <Option value="SP_PE_DA" type="QString" name="component_description"/>
-      <Option value="30.95564826700883" type="double" name="component_height"/>
-      <Option value="400" type="double" name="component_pos_x"/>
-      <Option value="345.47782413350444" type="double" name="component_pos_y"/>
-      <Option value="200" type="double" name="component_width"/>
+      <Option name="component_description" type="QString" value="SP_PE_DA"/>
+      <Option name="component_height" type="double" value="30.95564826700883"/>
+      <Option name="component_pos_x" type="double" value="400"/>
+      <Option name="component_pos_y" type="double" value="345.47782413350444"/>
+      <Option name="component_width" type="double" value="200"/>
       <Option name="dependencies"/>
-      <Option value="native:joinattributestable_1" type="QString" name="id"/>
+      <Option name="id" type="QString" value="native:joinattributestable_1"/>
       <Option name="outputs"/>
-      <Option value="true" type="bool" name="outputs_collapsed"/>
-      <Option value="true" type="bool" name="parameters_collapsed"/>
-      <Option type="Map" name="params">
-        <Option type="List" name="DISCARD_NONMATCHING">
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="DISCARD_NONMATCHING" type="List">
           <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="true" type="bool" name="static_value"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="bool" value="true"/>
           </Option>
         </Option>
-        <Option type="List" name="FIELD">
+        <Option name="FIELD" type="List">
           <Option type="Map">
-            <Option value="'guid_2'" type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
+            <Option name="expression" type="QString" value="'guid_2'"/>
+            <Option name="source" type="int" value="3"/>
           </Option>
         </Option>
-        <Option type="List" name="FIELDS_TO_COPY">
+        <Option name="FIELDS_TO_COPY" type="List">
           <Option type="Map">
-            <Option value="'guid'" type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
+            <Option name="expression" type="QString" value="'guid'"/>
+            <Option name="source" type="int" value="3"/>
           </Option>
         </Option>
-        <Option type="List" name="FIELD_2">
+        <Option name="FIELD_2" type="List">
           <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="guid_profileelement" type="QString" name="static_value"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="guid_profileelement"/>
           </Option>
         </Option>
-        <Option type="List" name="INPUT">
+        <Option name="INPUT" type="List">
           <Option type="Map">
-            <Option value="native:joinattributestable_2" type="QString" name="child_id"/>
-            <Option value="OUTPUT" type="QString" name="output_name"/>
-            <Option value="1" type="int" name="source"/>
+            <Option name="child_id" type="QString" value="native:joinattributestable_2"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
           </Option>
         </Option>
-        <Option type="List" name="INPUT_2">
+        <Option name="INPUT_2" type="List">
           <Option type="Map">
-            <Option value="native:extractbyexpression_1" type="QString" name="child_id"/>
-            <Option value="OUTPUT" type="QString" name="output_name"/>
-            <Option value="1" type="int" name="source"/>
+            <Option name="child_id" type="QString" value="native:extractbyexpression_1"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
           </Option>
         </Option>
-        <Option type="List" name="METHOD">
+        <Option name="METHOD" type="List">
           <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="0" type="int" name="static_value"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="int" value="0"/>
           </Option>
         </Option>
-        <Option type="List" name="PREFIX">
+        <Option name="PREFIX" type="List">
           <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option type="invalid" name="static_value"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="invalid"/>
           </Option>
         </Option>
       </Option>
     </Option>
-    <Option type="Map" name="native:joinattributestable_2">
-      <Option value="true" type="bool" name="active"/>
+    <Option name="native:joinattributestable_2" type="Map">
+      <Option name="active" type="bool" value="true"/>
       <Option name="alg_config"/>
-      <Option value="native:joinattributestable" type="QString" name="alg_id"/>
-      <Option value="" type="QString" name="color"/>
-      <Option type="Map" name="comment">
-        <Option value="" type="QString" name="color"/>
-        <Option value="" type="QString" name="component_description"/>
-        <Option value="60" type="double" name="component_height"/>
-        <Option value="590" type="double" name="component_pos_x"/>
-        <Option value="120" type="double" name="component_pos_y"/>
-        <Option value="100" type="double" name="component_width"/>
-        <Option value="true" type="bool" name="outputs_collapsed"/>
-        <Option value="true" type="bool" name="parameters_collapsed"/>
+      <Option name="alg_id" type="QString" value="native:joinattributestable"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value=""/>
+        <Option name="component_description" type="QString" value=""/>
+        <Option name="component_height" type="double" value="60"/>
+        <Option name="component_pos_x" type="double" value="590"/>
+        <Option name="component_pos_y" type="double" value="120"/>
+        <Option name="component_width" type="double" value="100"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
       </Option>
-      <Option value="SP_PE" type="QString" name="component_description"/>
-      <Option value="30" type="double" name="component_height"/>
-      <Option value="250" type="double" name="component_pos_x"/>
-      <Option value="225" type="double" name="component_pos_y"/>
-      <Option value="200" type="double" name="component_width"/>
+      <Option name="component_description" type="QString" value="SP_PE"/>
+      <Option name="component_height" type="double" value="30"/>
+      <Option name="component_pos_x" type="double" value="250"/>
+      <Option name="component_pos_y" type="double" value="225"/>
+      <Option name="component_width" type="double" value="200"/>
       <Option name="dependencies"/>
-      <Option value="native:joinattributestable_2" type="QString" name="id"/>
+      <Option name="id" type="QString" value="native:joinattributestable_2"/>
       <Option name="outputs"/>
-      <Option value="true" type="bool" name="outputs_collapsed"/>
-      <Option value="true" type="bool" name="parameters_collapsed"/>
-      <Option type="Map" name="params">
-        <Option type="List" name="DISCARD_NONMATCHING">
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="DISCARD_NONMATCHING" type="List">
           <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="false" type="bool" name="static_value"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="bool" value="false"/>
           </Option>
         </Option>
-        <Option type="List" name="FIELD">
+        <Option name="FIELD" type="List">
           <Option type="Map">
-            <Option value=" 'guid' " type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
+            <Option name="expression" type="QString" value=" 'guid' "/>
+            <Option name="source" type="int" value="3"/>
           </Option>
         </Option>
-        <Option type="List" name="FIELDS_TO_COPY">
+        <Option name="FIELDS_TO_COPY" type="List">
           <Option type="Map">
-            <Option value="array('guid','profileelementdepthrange_uppervalue','profileelementdepthrange_lowervalue','ispartof')" type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
+            <Option name="expression" type="QString" value="array('guid','profileelementdepthrange_uppervalue','profileelementdepthrange_lowervalue','ispartof')"/>
+            <Option name="source" type="int" value="3"/>
           </Option>
         </Option>
-        <Option type="List" name="FIELD_2">
+        <Option name="FIELD_2" type="List">
           <Option type="Map">
-            <Option value=" 'ispartof' " type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
+            <Option name="expression" type="QString" value=" 'ispartof' "/>
+            <Option name="source" type="int" value="3"/>
           </Option>
         </Option>
-        <Option type="List" name="INPUT">
+        <Option name="INPUT" type="List">
           <Option type="Map">
-            <Option value="'soilprofile'" type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
+            <Option name="expression" type="QString" value="'soilprofile'"/>
+            <Option name="source" type="int" value="3"/>
           </Option>
         </Option>
-        <Option type="List" name="INPUT_2">
+        <Option name="INPUT_2" type="List">
           <Option type="Map">
-            <Option value="native:extractbyexpression_2" type="QString" name="child_id"/>
-            <Option value="OUTPUT" type="QString" name="output_name"/>
-            <Option value="1" type="int" name="source"/>
+            <Option name="child_id" type="QString" value="native:extractbyexpression_2"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
           </Option>
         </Option>
-        <Option type="List" name="METHOD">
+        <Option name="METHOD" type="List">
           <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="0" type="int" name="static_value"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="int" value="0"/>
           </Option>
         </Option>
-        <Option type="List" name="PREFIX">
+        <Option name="PREFIX" type="List">
           <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option type="invalid" name="static_value"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="invalid"/>
           </Option>
         </Option>
       </Option>
     </Option>
-    <Option type="Map" name="native:joinattributestable_3">
-      <Option value="true" type="bool" name="active"/>
+    <Option name="native:joinattributestable_3" type="Map">
+      <Option name="active" type="bool" value="true"/>
       <Option name="alg_config"/>
-      <Option value="native:joinattributestable" type="QString" name="alg_id"/>
-      <Option value="" type="QString" name="color"/>
-      <Option type="Map" name="comment">
-        <Option value="" type="QString" name="color"/>
-        <Option value="" type="QString" name="component_description"/>
-        <Option value="60" type="double" name="component_height"/>
-        <Option value="1092.439922978177" type="double" name="component_pos_x"/>
-        <Option value="424.6435815147625" type="double" name="component_pos_y"/>
-        <Option value="100" type="double" name="component_width"/>
-        <Option value="true" type="bool" name="outputs_collapsed"/>
-        <Option value="true" type="bool" name="parameters_collapsed"/>
+      <Option name="alg_id" type="QString" value="native:joinattributestable"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value=""/>
+        <Option name="component_description" type="QString" value=""/>
+        <Option name="component_height" type="double" value="60"/>
+        <Option name="component_pos_x" type="double" value="1092.439922978177"/>
+        <Option name="component_pos_y" type="double" value="424.6435815147625"/>
+        <Option name="component_width" type="double" value="100"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
       </Option>
-      <Option value="SP_PE_DA_OB" type="QString" name="component_description"/>
-      <Option value="30" type="double" name="component_height"/>
-      <Option value="640" type="double" name="component_pos_x"/>
-      <Option value="525" type="double" name="component_pos_y"/>
-      <Option value="200" type="double" name="component_width"/>
+      <Option name="component_description" type="QString" value="SP_PE_DA_OB"/>
+      <Option name="component_height" type="double" value="30"/>
+      <Option name="component_pos_x" type="double" value="640"/>
+      <Option name="component_pos_y" type="double" value="525"/>
+      <Option name="component_width" type="double" value="200"/>
       <Option name="dependencies"/>
-      <Option value="native:joinattributestable_3" type="QString" name="id"/>
+      <Option name="id" type="QString" value="native:joinattributestable_3"/>
       <Option name="outputs"/>
-      <Option value="true" type="bool" name="outputs_collapsed"/>
-      <Option value="true" type="bool" name="parameters_collapsed"/>
-      <Option type="Map" name="params">
-        <Option type="List" name="DISCARD_NONMATCHING">
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="DISCARD_NONMATCHING" type="List">
           <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="false" type="bool" name="static_value"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="bool" value="false"/>
           </Option>
         </Option>
-        <Option type="List" name="FIELD">
+        <Option name="FIELD" type="List">
           <Option type="Map">
-            <Option value="'guid_3'&#xd;&#xa;" type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
+            <Option name="expression" type="QString" value="'guid_3'&#xd;&#xa;"/>
+            <Option name="source" type="int" value="3"/>
           </Option>
         </Option>
-        <Option type="List" name="FIELDS_TO_COPY">
+        <Option name="FIELDS_TO_COPY" type="List">
           <Option type="Map">
-            <Option value="array('guid','phenomenontime_start', 'result_real')" type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
+            <Option name="expression" type="QString" value="array('guid','phenomenontime_start', 'result_real')"/>
+            <Option name="source" type="int" value="3"/>
           </Option>
         </Option>
-        <Option type="List" name="FIELD_2">
+        <Option name="FIELD_2" type="List">
           <Option type="Map">
-            <Option value=" 'guid_datastream' " type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
+            <Option name="expression" type="QString" value=" 'guid_datastream' "/>
+            <Option name="source" type="int" value="3"/>
           </Option>
         </Option>
-        <Option type="List" name="INPUT">
+        <Option name="INPUT" type="List">
           <Option type="Map">
-            <Option value="native:retainfields_2" type="QString" name="child_id"/>
-            <Option value="OUTPUT" type="QString" name="output_name"/>
-            <Option value="1" type="int" name="source"/>
+            <Option name="child_id" type="QString" value="native:retainfields_2"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
           </Option>
         </Option>
-        <Option type="List" name="INPUT_2">
+        <Option name="INPUT_2" type="List">
           <Option type="Map">
-            <Option value="'observation'" type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
+            <Option name="expression" type="QString" value="'observation'"/>
+            <Option name="source" type="int" value="3"/>
           </Option>
         </Option>
-        <Option type="List" name="METHOD">
+        <Option name="METHOD" type="List">
           <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="0" type="int" name="static_value"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="int" value="0"/>
           </Option>
         </Option>
-        <Option type="List" name="PREFIX">
+        <Option name="PREFIX" type="List">
           <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option type="invalid" name="static_value"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="invalid"/>
           </Option>
         </Option>
       </Option>
     </Option>
-    <Option type="Map" name="native:joinattributestable_4">
-      <Option value="true" type="bool" name="active"/>
+    <Option name="native:joinattributestable_4" type="Map">
+      <Option name="active" type="bool" value="true"/>
       <Option name="alg_config"/>
-      <Option value="native:joinattributestable" type="QString" name="alg_id"/>
-      <Option value="" type="QString" name="color"/>
-      <Option type="Map" name="comment">
-        <Option value="" type="QString" name="color"/>
-        <Option value="" type="QString" name="component_description"/>
-        <Option value="60" type="double" name="component_height"/>
-        <Option value="1355" type="double" name="component_pos_x"/>
-        <Option value="743" type="double" name="component_pos_y"/>
-        <Option value="100" type="double" name="component_width"/>
-        <Option value="true" type="bool" name="outputs_collapsed"/>
-        <Option value="true" type="bool" name="parameters_collapsed"/>
+      <Option name="alg_id" type="QString" value="native:joinattributestable"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value=""/>
+        <Option name="component_description" type="QString" value=""/>
+        <Option name="component_height" type="double" value="60"/>
+        <Option name="component_pos_x" type="double" value="1355"/>
+        <Option name="component_pos_y" type="double" value="743"/>
+        <Option name="component_width" type="double" value="100"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
       </Option>
-      <Option value="Point_with_CO" type="QString" name="component_description"/>
-      <Option value="30" type="double" name="component_height"/>
-      <Option value="1300" type="double" name="component_pos_x"/>
-      <Option value="1125" type="double" name="component_pos_y"/>
-      <Option value="200" type="double" name="component_width"/>
+      <Option name="component_description" type="QString" value="Point_with_CO"/>
+      <Option name="component_height" type="double" value="30"/>
+      <Option name="component_pos_x" type="double" value="1300"/>
+      <Option name="component_pos_y" type="double" value="1125"/>
+      <Option name="component_width" type="double" value="200"/>
       <Option name="dependencies"/>
-      <Option value="native:joinattributestable_4" type="QString" name="id"/>
-      <Option type="Map" name="outputs">
-        <Option type="Map" name="Weighted Organic Carbon (0–30 cm)">
-          <Option value="native:joinattributestable_4" type="QString" name="child_id"/>
-          <Option value="" type="QString" name="color"/>
-          <Option type="Map" name="comment">
-            <Option value="" type="QString" name="color"/>
-            <Option value="" type="QString" name="component_description"/>
-            <Option value="60" type="double" name="component_height"/>
-            <Option value="0" type="double" name="component_pos_x"/>
-            <Option value="0" type="double" name="component_pos_y"/>
-            <Option value="100" type="double" name="component_width"/>
-            <Option value="true" type="bool" name="outputs_collapsed"/>
-            <Option value="true" type="bool" name="parameters_collapsed"/>
+      <Option name="id" type="QString" value="native:joinattributestable_4"/>
+      <Option name="outputs" type="Map">
+        <Option name="Weighted Organic Carbon (0–30 cm)" type="Map">
+          <Option name="child_id" type="QString" value="native:joinattributestable_4"/>
+          <Option name="color" type="QString" value=""/>
+          <Option name="comment" type="Map">
+            <Option name="color" type="QString" value=""/>
+            <Option name="component_description" type="QString" value=""/>
+            <Option name="component_height" type="double" value="60"/>
+            <Option name="component_pos_x" type="double" value="0"/>
+            <Option name="component_pos_y" type="double" value="0"/>
+            <Option name="component_width" type="double" value="100"/>
+            <Option name="outputs_collapsed" type="bool" value="true"/>
+            <Option name="parameters_collapsed" type="bool" value="true"/>
           </Option>
-          <Option value="Weighted Organic Carbon (0–30 cm)" type="QString" name="component_description"/>
-          <Option value="30" type="double" name="component_height"/>
-          <Option value="1575" type="double" name="component_pos_x"/>
-          <Option value="1155" type="double" name="component_pos_y"/>
-          <Option value="270" type="double" name="component_width"/>
-          <Option type="Map" name="default_value">
-            <Option value="QgsProcessingOutputLayerDefinition" type="QString" name="class"/>
-            <Option type="Map" name="create_options">
-              <Option value="windows-1252" type="QString" name="fileEncoding"/>
+          <Option name="component_description" type="QString" value="Weighted Organic Carbon (0–30 cm)"/>
+          <Option name="component_height" type="double" value="30"/>
+          <Option name="component_pos_x" type="double" value="1575"/>
+          <Option name="component_pos_y" type="double" value="1155"/>
+          <Option name="component_width" type="double" value="270"/>
+          <Option name="default_value" type="Map">
+            <Option name="class" type="QString" value="QgsProcessingOutputLayerDefinition"/>
+            <Option name="create_options" type="Map">
+              <Option name="fileEncoding" type="QString" value="windows-1252"/>
             </Option>
-            <Option type="Map" name="sink">
-              <Option value="true" type="bool" name="active"/>
-              <Option value="1" type="int" name="type"/>
-              <Option value="TEMPORARY_OUTPUT" type="QString" name="val"/>
-            </Option>
-          </Option>
-          <Option value="false" type="bool" name="mandatory"/>
-          <Option value="Weighted Organic Carbon (0–30 cm)" type="QString" name="name"/>
-          <Option value="OUTPUT" type="QString" name="output_name"/>
-          <Option value="true" type="bool" name="outputs_collapsed"/>
-          <Option value="true" type="bool" name="parameters_collapsed"/>
-        </Option>
-      </Option>
-      <Option value="true" type="bool" name="outputs_collapsed"/>
-      <Option value="true" type="bool" name="parameters_collapsed"/>
-      <Option type="Map" name="params">
-        <Option type="List" name="DISCARD_NONMATCHING">
-          <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="false" type="bool" name="static_value"/>
-          </Option>
-        </Option>
-        <Option type="List" name="FIELD">
-          <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="guid" type="QString" name="static_value"/>
-          </Option>
-        </Option>
-        <Option type="List" name="FIELDS_TO_COPY">
-          <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option type="StringList" name="static_value">
-              <Option value="soc_0_30" type="QString"/>
+            <Option name="sink" type="Map">
+              <Option name="active" type="bool" value="true"/>
+              <Option name="type" type="int" value="1"/>
+              <Option name="val" type="QString" value="TEMPORARY_OUTPUT"/>
             </Option>
           </Option>
-        </Option>
-        <Option type="List" name="FIELD_2">
-          <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="location" type="QString" name="static_value"/>
-          </Option>
-        </Option>
-        <Option type="List" name="INPUT">
-          <Option type="Map">
-            <Option value="'soilplot'" type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
-          </Option>
-        </Option>
-        <Option type="List" name="INPUT_2">
-          <Option type="Map">
-            <Option value="native:renametablefield_1" type="QString" name="child_id"/>
-            <Option value="OUTPUT" type="QString" name="output_name"/>
-            <Option value="1" type="int" name="source"/>
-          </Option>
-        </Option>
-        <Option type="List" name="METHOD">
-          <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="1" type="int" name="static_value"/>
-          </Option>
-        </Option>
-        <Option type="List" name="PREFIX">
-          <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option type="invalid" name="static_value"/>
-          </Option>
+          <Option name="mandatory" type="bool" value="false"/>
+          <Option name="name" type="QString" value="Weighted Organic Carbon (0–30 cm)"/>
+          <Option name="output_name" type="QString" value="OUTPUT"/>
+          <Option name="outputs_collapsed" type="bool" value="true"/>
+          <Option name="parameters_collapsed" type="bool" value="true"/>
         </Option>
       </Option>
-    </Option>
-    <Option type="Map" name="native:removeduplicatesbyattribute_1">
-      <Option value="true" type="bool" name="active"/>
-      <Option name="alg_config"/>
-      <Option value="native:removeduplicatesbyattribute" type="QString" name="alg_id"/>
-      <Option value="" type="QString" name="color"/>
-      <Option type="Map" name="comment">
-        <Option value="" type="QString" name="color"/>
-        <Option value="" type="QString" name="component_description"/>
-        <Option value="60" type="double" name="component_height"/>
-        <Option value="1588" type="double" name="component_pos_x"/>
-        <Option value="440" type="double" name="component_pos_y"/>
-        <Option value="100" type="double" name="component_width"/>
-        <Option value="true" type="bool" name="outputs_collapsed"/>
-        <Option value="true" type="bool" name="parameters_collapsed"/>
-      </Option>
-      <Option value="Delete duplicates" type="QString" name="component_description"/>
-      <Option value="30" type="double" name="component_height"/>
-      <Option value="1020" type="double" name="component_pos_x"/>
-      <Option value="795" type="double" name="component_pos_y"/>
-      <Option value="240" type="double" name="component_width"/>
-      <Option name="dependencies"/>
-      <Option value="native:removeduplicatesbyattribute_1" type="QString" name="id"/>
-      <Option name="outputs"/>
-      <Option value="true" type="bool" name="outputs_collapsed"/>
-      <Option value="true" type="bool" name="parameters_collapsed"/>
-      <Option type="Map" name="params">
-        <Option type="List" name="FIELDS">
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="DISCARD_NONMATCHING" type="List">
           <Option type="Map">
-            <Option value="'guid_3'" type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="bool" value="false"/>
           </Option>
         </Option>
-        <Option type="List" name="INPUT">
+        <Option name="FIELD" type="List">
           <Option type="Map">
-            <Option value="native:fieldcalculator_1" type="QString" name="child_id"/>
-            <Option value="OUTPUT" type="QString" name="output_name"/>
-            <Option value="1" type="int" name="source"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="guid"/>
           </Option>
         </Option>
-      </Option>
-    </Option>
-    <Option type="Map" name="native:renametablefield_1">
-      <Option value="true" type="bool" name="active"/>
-      <Option name="alg_config"/>
-      <Option value="native:renametablefield" type="QString" name="alg_id"/>
-      <Option value="" type="QString" name="color"/>
-      <Option type="Map" name="comment">
-        <Option value="" type="QString" name="color"/>
-        <Option value="" type="QString" name="component_description"/>
-        <Option value="60" type="double" name="component_height"/>
-        <Option value="1375" type="double" name="component_pos_x"/>
-        <Option value="1045" type="double" name="component_pos_y"/>
-        <Option value="100" type="double" name="component_width"/>
-        <Option value="true" type="bool" name="outputs_collapsed"/>
-        <Option value="true" type="bool" name="parameters_collapsed"/>
-      </Option>
-      <Option value="Rename field" type="QString" name="component_description"/>
-      <Option value="30" type="double" name="component_height"/>
-      <Option value="1240" type="double" name="component_pos_x"/>
-      <Option value="945" type="double" name="component_pos_y"/>
-      <Option value="200" type="double" name="component_width"/>
-      <Option name="dependencies"/>
-      <Option value="native:renametablefield_1" type="QString" name="id"/>
-      <Option name="outputs"/>
-      <Option value="true" type="bool" name="outputs_collapsed"/>
-      <Option value="true" type="bool" name="parameters_collapsed"/>
-      <Option type="Map" name="params">
-        <Option type="List" name="FIELD">
+        <Option name="FIELDS_TO_COPY" type="List">
           <Option type="Map">
-            <Option value="'sum'" type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
-          </Option>
-        </Option>
-        <Option type="List" name="INPUT">
-          <Option type="Map">
-            <Option value="qgis:statisticsbycategories_2" type="QString" name="child_id"/>
-            <Option value="OUTPUT" type="QString" name="output_name"/>
-            <Option value="1" type="int" name="source"/>
-          </Option>
-        </Option>
-        <Option type="List" name="NEW_NAME">
-          <Option type="Map">
-            <Option value="'soc_0_30'" type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
-          </Option>
-        </Option>
-      </Option>
-    </Option>
-    <Option type="Map" name="native:retainfields_1">
-      <Option value="true" type="bool" name="active"/>
-      <Option name="alg_config"/>
-      <Option value="native:retainfields" type="QString" name="alg_id"/>
-      <Option value="" type="QString" name="color"/>
-      <Option type="Map" name="comment">
-        <Option value="" type="QString" name="color"/>
-        <Option value="" type="QString" name="component_description"/>
-        <Option value="60" type="double" name="component_height"/>
-        <Option value="1102" type="double" name="component_pos_x"/>
-        <Option value="473" type="double" name="component_pos_y"/>
-        <Option value="100" type="double" name="component_width"/>
-        <Option value="true" type="bool" name="outputs_collapsed"/>
-        <Option value="true" type="bool" name="parameters_collapsed"/>
-      </Option>
-      <Option value="Final Table" type="QString" name="component_description"/>
-      <Option value="30" type="double" name="component_height"/>
-      <Option value="760" type="double" name="component_pos_x"/>
-      <Option value="615" type="double" name="component_pos_y"/>
-      <Option value="200" type="double" name="component_width"/>
-      <Option name="dependencies"/>
-      <Option value="native:retainfields_1" type="QString" name="id"/>
-      <Option name="outputs"/>
-      <Option value="true" type="bool" name="outputs_collapsed"/>
-      <Option value="true" type="bool" name="parameters_collapsed"/>
-      <Option type="Map" name="params">
-        <Option type="List" name="FIELDS">
-          <Option type="Map">
-            <Option value="array('id','guid','location','guid_2','profileelementdepthrange_uppervalue','profileelementdepthrange_lowervalue','ispartof','guid_3','guid_4','phenomenontime_start','result_real')" type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
-          </Option>
-        </Option>
-        <Option type="List" name="INPUT">
-          <Option type="Map">
-            <Option value="native:joinattributestable_3" type="QString" name="child_id"/>
-            <Option value="OUTPUT" type="QString" name="output_name"/>
-            <Option value="1" type="int" name="source"/>
-          </Option>
-        </Option>
-      </Option>
-    </Option>
-    <Option type="Map" name="native:retainfields_2">
-      <Option value="true" type="bool" name="active"/>
-      <Option name="alg_config"/>
-      <Option value="native:retainfields" type="QString" name="alg_id"/>
-      <Option value="" type="QString" name="color"/>
-      <Option type="Map" name="comment">
-        <Option value="" type="QString" name="color"/>
-        <Option value="" type="QString" name="component_description"/>
-        <Option value="60" type="double" name="component_height"/>
-        <Option value="596.4682417424222" type="double" name="component_pos_x"/>
-        <Option value="566.4074851589601" type="double" name="component_pos_y"/>
-        <Option value="100" type="double" name="component_width"/>
-        <Option value="true" type="bool" name="outputs_collapsed"/>
-        <Option value="true" type="bool" name="parameters_collapsed"/>
-      </Option>
-      <Option value="Keep Only Needed Fields" type="QString" name="component_description"/>
-      <Option value="30" type="double" name="component_height"/>
-      <Option value="520" type="double" name="component_pos_x"/>
-      <Option value="435" type="double" name="component_pos_y"/>
-      <Option value="200" type="double" name="component_width"/>
-      <Option name="dependencies"/>
-      <Option value="native:retainfields_2" type="QString" name="id"/>
-      <Option name="outputs"/>
-      <Option value="true" type="bool" name="outputs_collapsed"/>
-      <Option value="true" type="bool" name="parameters_collapsed"/>
-      <Option type="Map" name="params">
-        <Option type="List" name="FIELDS">
-          <Option type="Map">
-            <Option value="array('guid','guid_2','guid_3','profileelementdepthrange_uppervalue','profileelementdepthrange_lowervalue','location')" type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
-          </Option>
-        </Option>
-        <Option type="List" name="INPUT">
-          <Option type="Map">
-            <Option value="native:joinattributestable_1" type="QString" name="child_id"/>
-            <Option value="OUTPUT" type="QString" name="output_name"/>
-            <Option value="1" type="int" name="source"/>
-          </Option>
-        </Option>
-      </Option>
-    </Option>
-    <Option type="Map" name="native:setlayerstyle_1">
-      <Option value="true" type="bool" name="active"/>
-      <Option name="alg_config"/>
-      <Option value="native:setlayerstyle" type="QString" name="alg_id"/>
-      <Option value="" type="QString" name="color"/>
-      <Option type="Map" name="comment">
-        <Option value="" type="QString" name="color"/>
-        <Option value="" type="QString" name="component_description"/>
-        <Option value="60" type="double" name="component_height"/>
-        <Option value="1467" type="double" name="component_pos_x"/>
-        <Option value="663" type="double" name="component_pos_y"/>
-        <Option value="100" type="double" name="component_width"/>
-        <Option value="true" type="bool" name="outputs_collapsed"/>
-        <Option value="true" type="bool" name="parameters_collapsed"/>
-      </Option>
-      <Option value="Set layer style" type="QString" name="component_description"/>
-      <Option value="30" type="double" name="component_height"/>
-      <Option value="1480" type="double" name="component_pos_x"/>
-      <Option value="1035" type="double" name="component_pos_y"/>
-      <Option value="200" type="double" name="component_width"/>
-      <Option name="dependencies"/>
-      <Option value="native:setlayerstyle_1" type="QString" name="id"/>
-      <Option name="outputs"/>
-      <Option value="true" type="bool" name="outputs_collapsed"/>
-      <Option value="true" type="bool" name="parameters_collapsed"/>
-      <Option type="Map" name="params">
-        <Option type="List" name="INPUT">
-          <Option type="Map">
-            <Option value="native:joinattributestable_4" type="QString" name="child_id"/>
-            <Option value="OUTPUT" type="QString" name="output_name"/>
-            <Option value="1" type="int" name="source"/>
-          </Option>
-        </Option>
-        <Option type="List" name="STYLE">
-          <Option type="Map">
-            <Option value="regexp_replace( @model_folder, '\\\\', '/' ) || '/CO_0_30.qml'" type="QString" name="expression"/>
-            <Option value="3" type="int" name="source"/>
-          </Option>
-        </Option>
-      </Option>
-    </Option>
-    <Option type="Map" name="qgis:statisticsbycategories_2">
-      <Option value="true" type="bool" name="active"/>
-      <Option name="alg_config"/>
-      <Option value="qgis:statisticsbycategories" type="QString" name="alg_id"/>
-      <Option value="" type="QString" name="color"/>
-      <Option type="Map" name="comment">
-        <Option value="" type="QString" name="color"/>
-        <Option value="" type="QString" name="component_description"/>
-        <Option value="60" type="double" name="component_height"/>
-        <Option value="935" type="double" name="component_pos_x"/>
-        <Option value="809" type="double" name="component_pos_y"/>
-        <Option value="100" type="double" name="component_width"/>
-        <Option value="true" type="bool" name="outputs_collapsed"/>
-        <Option value="true" type="bool" name="parameters_collapsed"/>
-      </Option>
-      <Option value="weighted average" type="QString" name="component_description"/>
-      <Option value="30" type="double" name="component_height"/>
-      <Option value="1120" type="double" name="component_pos_x"/>
-      <Option value="885" type="double" name="component_pos_y"/>
-      <Option value="200" type="double" name="component_width"/>
-      <Option name="dependencies"/>
-      <Option value="qgis:statisticsbycategories_2" type="QString" name="id"/>
-      <Option name="outputs"/>
-      <Option value="true" type="bool" name="outputs_collapsed"/>
-      <Option value="true" type="bool" name="parameters_collapsed"/>
-      <Option type="Map" name="params">
-        <Option type="List" name="CATEGORIES_FIELD_NAME">
-          <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option type="StringList" name="static_value">
-              <Option value="location" type="QString"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="StringList">
+              <Option type="QString" value="soc_0_30"/>
             </Option>
           </Option>
         </Option>
-        <Option type="List" name="INPUT">
+        <Option name="FIELD_2" type="List">
           <Option type="Map">
-            <Option value="native:removeduplicatesbyattribute_1" type="QString" name="child_id"/>
-            <Option value="OUTPUT" type="QString" name="output_name"/>
-            <Option value="1" type="int" name="source"/>
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="location"/>
           </Option>
         </Option>
-        <Option type="List" name="VALUES_FIELD_NAME">
+        <Option name="INPUT" type="List">
           <Option type="Map">
-            <Option value="2" type="int" name="source"/>
-            <Option value="oc_0_30" type="QString" name="static_value"/>
+            <Option name="expression" type="QString" value="'soilplot'"/>
+            <Option name="source" type="int" value="3"/>
+          </Option>
+        </Option>
+        <Option name="INPUT_2" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:renametablefield_1"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+        <Option name="METHOD" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="int" value="1"/>
+          </Option>
+        </Option>
+        <Option name="PREFIX" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="invalid"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:removeduplicatesbyattribute_1" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:removeduplicatesbyattribute"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value=""/>
+        <Option name="component_description" type="QString" value=""/>
+        <Option name="component_height" type="double" value="60"/>
+        <Option name="component_pos_x" type="double" value="1588"/>
+        <Option name="component_pos_y" type="double" value="440"/>
+        <Option name="component_width" type="double" value="100"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="Delete duplicates"/>
+      <Option name="component_height" type="double" value="30"/>
+      <Option name="component_pos_x" type="double" value="1020"/>
+      <Option name="component_pos_y" type="double" value="795"/>
+      <Option name="component_width" type="double" value="240"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:removeduplicatesbyattribute_1"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="FIELDS" type="List">
+          <Option type="Map">
+            <Option name="expression" type="QString" value="'guid_3'"/>
+            <Option name="source" type="int" value="3"/>
+          </Option>
+        </Option>
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:fieldcalculator_1"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:renametablefield_1" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:renametablefield"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value=""/>
+        <Option name="component_description" type="QString" value=""/>
+        <Option name="component_height" type="double" value="60"/>
+        <Option name="component_pos_x" type="double" value="1375"/>
+        <Option name="component_pos_y" type="double" value="1045"/>
+        <Option name="component_width" type="double" value="100"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="Rename field"/>
+      <Option name="component_height" type="double" value="30"/>
+      <Option name="component_pos_x" type="double" value="1240"/>
+      <Option name="component_pos_y" type="double" value="945"/>
+      <Option name="component_width" type="double" value="200"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:renametablefield_1"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="FIELD" type="List">
+          <Option type="Map">
+            <Option name="expression" type="QString" value="'sum'"/>
+            <Option name="source" type="int" value="3"/>
+          </Option>
+        </Option>
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="qgis:statisticsbycategories_2"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+        <Option name="NEW_NAME" type="List">
+          <Option type="Map">
+            <Option name="expression" type="QString" value="'soc_0_30'"/>
+            <Option name="source" type="int" value="3"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:retainfields_1" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:retainfields"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value=""/>
+        <Option name="component_description" type="QString" value=""/>
+        <Option name="component_height" type="double" value="60"/>
+        <Option name="component_pos_x" type="double" value="1102"/>
+        <Option name="component_pos_y" type="double" value="473"/>
+        <Option name="component_width" type="double" value="100"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="Final Table"/>
+      <Option name="component_height" type="double" value="30"/>
+      <Option name="component_pos_x" type="double" value="760"/>
+      <Option name="component_pos_y" type="double" value="615"/>
+      <Option name="component_width" type="double" value="200"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:retainfields_1"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="FIELDS" type="List">
+          <Option type="Map">
+            <Option name="expression" type="QString" value="array('id','guid','location','guid_2','profileelementdepthrange_uppervalue','profileelementdepthrange_lowervalue','ispartof','guid_3','guid_4','phenomenontime_start','result_real')"/>
+            <Option name="source" type="int" value="3"/>
+          </Option>
+        </Option>
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:joinattributestable_3"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:retainfields_2" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:retainfields"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value=""/>
+        <Option name="component_description" type="QString" value=""/>
+        <Option name="component_height" type="double" value="60"/>
+        <Option name="component_pos_x" type="double" value="596.4682417424222"/>
+        <Option name="component_pos_y" type="double" value="566.4074851589601"/>
+        <Option name="component_width" type="double" value="100"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="Keep Only Needed Fields"/>
+      <Option name="component_height" type="double" value="30"/>
+      <Option name="component_pos_x" type="double" value="520"/>
+      <Option name="component_pos_y" type="double" value="435"/>
+      <Option name="component_width" type="double" value="200"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:retainfields_2"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="FIELDS" type="List">
+          <Option type="Map">
+            <Option name="expression" type="QString" value="array('guid','guid_2','guid_3','profileelementdepthrange_uppervalue','profileelementdepthrange_lowervalue','location')"/>
+            <Option name="source" type="int" value="3"/>
+          </Option>
+        </Option>
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:joinattributestable_1"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:setlayerstyle_1" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:setlayerstyle"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value=""/>
+        <Option name="component_description" type="QString" value=""/>
+        <Option name="component_height" type="double" value="60"/>
+        <Option name="component_pos_x" type="double" value="1467"/>
+        <Option name="component_pos_y" type="double" value="663"/>
+        <Option name="component_width" type="double" value="100"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="Set layer style"/>
+      <Option name="component_height" type="double" value="30"/>
+      <Option name="component_pos_x" type="double" value="1480"/>
+      <Option name="component_pos_y" type="double" value="1035"/>
+      <Option name="component_width" type="double" value="200"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:setlayerstyle_1"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:joinattributestable_4"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+        <Option name="STYLE" type="List">
+          <Option type="Map">
+            <Option name="expression" type="QString" value="regexp_replace( @model_folder, '\\\\', '/' ) || '/CO_0_30.qml'"/>
+            <Option name="source" type="int" value="3"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="qgis:statisticsbycategories_2" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="qgis:statisticsbycategories"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value=""/>
+        <Option name="component_description" type="QString" value=""/>
+        <Option name="component_height" type="double" value="60"/>
+        <Option name="component_pos_x" type="double" value="935"/>
+        <Option name="component_pos_y" type="double" value="809"/>
+        <Option name="component_width" type="double" value="100"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="weighted average"/>
+      <Option name="component_height" type="double" value="30"/>
+      <Option name="component_pos_x" type="double" value="1120"/>
+      <Option name="component_pos_y" type="double" value="885"/>
+      <Option name="component_width" type="double" value="200"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="qgis:statisticsbycategories_2"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="CATEGORIES_FIELD_NAME" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="StringList">
+              <Option type="QString" value="location"/>
+            </Option>
+          </Option>
+        </Option>
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:removeduplicatesbyattribute_1"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+        <Option name="VALUES_FIELD_NAME" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="oc_0_30"/>
           </Option>
         </Option>
       </Option>
     </Option>
   </Option>
-  <Option type="Map" name="designerParameterValues">
-    <Option type="QgsProcessingOutputLayerDefinition" name="weighted_organic_carbon_030_cm">
+  <Option name="designerParameterValues" type="Map">
+    <Option name="weighted_organic_carbon_030_cm" type="QgsProcessingOutputLayerDefinition">
       <Option type="Map">
-        <Option type="Map" name="create_options">
-          <Option value="windows-1252" type="QString" name="fileEncoding"/>
+        <Option name="create_options" type="Map">
+          <Option name="fileEncoding" type="QString" value="windows-1252"/>
         </Option>
-        <Option type="Map" name="sink">
-          <Option value="true" type="bool" name="active"/>
-          <Option value="1" type="int" name="type"/>
-          <Option value="TEMPORARY_OUTPUT" type="QString" name="val"/>
+        <Option name="sink" type="Map">
+          <Option name="active" type="bool" value="true"/>
+          <Option name="type" type="int" value="1"/>
+          <Option name="val" type="QString" value="TEMPORARY_OUTPUT"/>
         </Option>
       </Option>
     </Option>
   </Option>
   <Option name="groupBoxes"/>
   <Option name="help"/>
-  <Option value="Version2" type="QString" name="internal_version"/>
+  <Option name="internal_version" type="QString" value="Version2"/>
   <Option name="modelVariables"/>
-  <Option value="" type="QString" name="model_group"/>
-  <Option value="Soil Organic Carbon (SOC) content 0-30 cm" type="QString" name="model_name"/>
-  <Option value="" type="QString" name="outputGroup"/>
+  <Option name="model_group" type="QString" value=""/>
+  <Option name="model_name" type="QString" value="Soil Organic Carbon (SOC) content 0-30 cm"/>
+  <Option name="outputGroup" type="QString" value=""/>
   <Option name="outputOrder"/>
-  <Option type="Map" name="parameterDefinitions">
-    <Option type="Map" name="weighted_organic_carbon_030_cm">
-      <Option value="true" type="bool" name="create_by_default"/>
-      <Option value="-1" type="int" name="data_type"/>
-      <Option type="QgsProcessingOutputLayerDefinition" name="default">
+  <Option name="parameterDefinitions" type="Map">
+    <Option name="weighted_organic_carbon_030_cm" type="Map">
+      <Option name="create_by_default" type="bool" value="true"/>
+      <Option name="data_type" type="int" value="-1"/>
+      <Option name="default" type="QgsProcessingOutputLayerDefinition">
         <Option type="Map">
-          <Option type="Map" name="create_options">
-            <Option value="windows-1252" type="QString" name="fileEncoding"/>
+          <Option name="create_options" type="Map">
+            <Option name="fileEncoding" type="QString" value="windows-1252"/>
           </Option>
-          <Option type="Map" name="sink">
-            <Option value="true" type="bool" name="active"/>
-            <Option value="1" type="int" name="type"/>
-            <Option value="TEMPORARY_OUTPUT" type="QString" name="val"/>
+          <Option name="sink" type="Map">
+            <Option name="active" type="bool" value="true"/>
+            <Option name="type" type="int" value="1"/>
+            <Option name="val" type="QString" value="TEMPORARY_OUTPUT"/>
           </Option>
         </Option>
       </Option>
-      <Option type="invalid" name="defaultGui"/>
-      <Option value="Weighted Organic Carbon (0–30 cm)" type="QString" name="description"/>
-      <Option value="8" type="int" name="flags"/>
-      <Option value="" type="QString" name="help"/>
-      <Option type="Map" name="metadata">
-        <Option value="native:joinattributestable_4" type="QString" name="_modelChildId"/>
-        <Option value="Weighted Organic Carbon (0–30 cm)" type="QString" name="_modelChildOutputName"/>
-        <Option value="native" type="QString" name="_modelChildProvider"/>
+      <Option name="defaultGui" type="invalid"/>
+      <Option name="description" type="QString" value="Weighted Organic Carbon (0–30 cm)"/>
+      <Option name="flags" type="int" value="8"/>
+      <Option name="help" type="QString" value=""/>
+      <Option name="metadata" type="Map">
+        <Option name="_modelChildId" type="QString" value="native:joinattributestable_4"/>
+        <Option name="_modelChildOutputName" type="QString" value="Weighted Organic Carbon (0–30 cm)"/>
+        <Option name="_modelChildProvider" type="QString" value="native"/>
       </Option>
-      <Option value="weighted_organic_carbon_030_cm" type="QString" name="name"/>
-      <Option value="sink" type="QString" name="parameter_type"/>
-      <Option value="false" type="bool" name="supports_append"/>
-      <Option value="true" type="bool" name="supports_non_file_outputs"/>
+      <Option name="name" type="QString" value="weighted_organic_carbon_030_cm"/>
+      <Option name="parameter_type" type="QString" value="sink"/>
+      <Option name="supports_append" type="bool" value="false"/>
+      <Option name="supports_non_file_outputs" type="bool" value="true"/>
     </Option>
   </Option>
-  <Option type="StringList" name="parameterOrder">
-    <Option value="soil_profile" type="QString"/>
-    <Option value="profile_element" type="QString"/>
+  <Option name="parameterOrder" type="StringList">
+    <Option type="QString" value="soil_profile"/>
+    <Option type="QString" value="profile_element"/>
   </Option>
   <Option name="parameters"/>
 </Option>

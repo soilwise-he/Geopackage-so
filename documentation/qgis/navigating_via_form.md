@@ -19,9 +19,36 @@ When there are many relationships and the available screen space is limited (dep
 <br>
 In these cases, it is recommended to:<br>
 Collapse unnecessary sections ④ to free up vertical space.<br>
-Reduce the width of the left panel (the one showing the list of records) by dragging the divider ⑤, thus reclaiming horizontal space and improving field readability.
+Reduce the width of the left panel (the one showing the list of records) by dragging the divider ⑤, thus reclaiming horizontal space and improving field readability.<br>
+<br>
+To improve navigation between related records, a set of custom buttons ⑥ has been added to selected forms. These buttons allow users to directly open the form of the related child record without manually browsing through nested subforms.
+<br>
+This functionality is particularly useful when working with complex relationships, as it provides faster access to the associated records and reduces the number of clicks required to navigate through the data structure.
+<br>
+Custom navigation buttons have been implemented for:<br>
+<br>
+<strong>Soil Plot</strong> → open the related Soil Plot record;<br>
+<strong>Soil Profile</strong> → open the related Soil Profile record;<br>
+<strong>Profile Element</strong> → open the related Profile Element record.<br>
+<br>
+By using these buttons, users can quickly move between connected features while maintaining the context of the current record, making data exploration and editing significantly more efficient.
 </p>
 <br clear="all"><br>
+
+<p>
+  <a href="../assets/warning.webp" target="_blank">
+    <img src="../assets/warning.webp"
+         alt="Fig.1" align="left" width="500">
+  </a>
+When clicking the Open the Form of the Related Child button, QGIS may display the security warning shown below.<br>   
+This happens because the project contains embedded Python scripts used to open custom forms. For security reasons, QGIS requires confirmation before executing any embedded code. <br>
+  <br>
+If you trust the source of the project, click <strong>Always Trust</strong>. QGIS will remember your decision and the warning will no longer be displayed for this project. <br>
+</p>
+<br clear="all"><br>
+
+
+
 
 ## Child‑to‑Parent Navigation
 <p>
@@ -29,9 +56,9 @@ Reduce the width of the left panel (the one showing the list of records) by drag
     <img src="../assets/nav_form_02.webp"
          alt="Fig.1" align="left" width="500">
   </a>
-Navigation to the parent record is performed through the button ⑥ associated with the foreign key field. <br>
+Navigation to the parent record is performed through the button ⑦ associated with the foreign key field. <br>
 <br>  
-Clicking it opens the form ⑦  of the corresponding record.
+Clicking it opens the form ⑧  of the corresponding record.
 </p>
 <br clear="all"><br>
 

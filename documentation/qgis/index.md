@@ -41,12 +41,3 @@ Below is the index of the technical documentation available in this repository:
 [Observation View](./view_observation.md)  
  
 
-# QGIS Model Designer: GeoPackage Toolkit
-
-A collection of **ready-to-use QGIS models** for processing, analysing, and transferring GeoPackage data with just a few clicks. <br>
-The toolkit includes compact and reproducible workflows for data transformations, joins, statistical summaries, and the selective transfer of missing records between source and target GeoPackages.
-
-[How to Use Processing Models in QGIS](./how_to_use_models.md) <br>
-[Incremental GeoPackage Data Transfer](./gpkg_to_gpkg_tool.md)  <br>
-[Mean Profile pH](./ph.md)  <br>
-[Soil Organic Carbon (SOC) 0–30 cm](./soc.md)  
