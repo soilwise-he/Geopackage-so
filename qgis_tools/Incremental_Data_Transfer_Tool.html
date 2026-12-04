@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>SoilWise Geopackage | SoilWise Geopackage Documentation</title>
+<meta name="generator" content="Jekyll v4.3.4" />
+<meta property="og:title" content="SoilWise Geopackage" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="SoilWise Geopackage Documentation" />
+<meta name="twitter:description" property="og:description" content="SoilWise Geopackage Documentation" />
+<link rel="canonical" href="https://soilwise-he.github.io/Geopackage-so/qgis_tools/Incremental_Data_Transfer_Tool.html" />
+<meta property="og:url" content="https://soilwise-he.github.io/Geopackage-so/qgis_tools/Incremental_Data_Transfer_Tool.html" />
+<meta property="og:site_name" content="SoilWise Geopackage" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="SoilWise Geopackage" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"SoilWise Geopackage Documentation","headline":"SoilWise Geopackage","url":"https://soilwise-he.github.io/Geopackage-so/qgis_tools/Incremental_Data_Transfer_Tool.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/Geopackage-so/assets/css/style.css?v=8c2c7fb09d1cc4c154794a70f5de753898795ec2">
+    <!-- MathJax v3 -->
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    }
+  };
+</script>
+
+  <style>.markdown-alert{padding:.5rem 1rem;margin-bottom:1rem;color:inherit;border-left:.25em solid #30363d}.markdown-alert>:first-child{margin-top:0}.markdown-alert>:last-child{margin-bottom:0}.markdown-alert .markdown-alert-title{display:flex;font-weight:500;align-items:center;line-height:1}.markdown-alert svg{margin-right:.5rem!important}.markdown-alert svg path{fill:currentColor}.markdown-alert.markdown-alert-note{border-left-color:#4493f8}.markdown-alert.markdown-alert-note .markdown-alert-title{color:#4493f8}.markdown-alert.markdown-alert-important{border-left-color:#ab7df8}.markdown-alert.markdown-alert-important .markdown-alert-title{color:#ab7df8}.markdown-alert.markdown-alert-warning{border-left-color:#9e6a03}.markdown-alert.markdown-alert-warning .markdown-alert-title{color:#d29922}.markdown-alert.markdown-alert-tip{border-left-color:#238636}.markdown-alert.markdown-alert-tip .markdown-alert-title{color:#3fb950}.markdown-alert.markdown-alert-caution{border-left-color:#da3633}.markdown-alert.markdown-alert-caution .markdown-alert-title{color:#f85149}</style></head>
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var links = document.querySelectorAll('a[href^="http"]');
+    links.forEach(function (a) {
+      try {
+        var url = new URL(a.href, document.baseURI);
+        if (url.hostname !== location.hostname) {
+          a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener noreferrer');
+        }
+      } catch (e) {}
+    });
+  });
+  </script>
+  
+<!-- ▼▼▼ Unico blocco centrale: SIDEBAR a sinistra + CONTENUTO a destra ▼▼▼ -->
+    <div class="docs-shell">
+      <aside class="docs-sidebar" aria-label="Documentation navigation">
+        <!-- ==========================
+ Sidebar (Search + Navigation)
+ ========================== -->
+<!-- SEARCH (English labels) -->
+<div class="search-box">
+  <label for="docs-search" class="sr-only">Search documentation</label>
+  <input id="docs-search" type="search" placeholder="Search..." autocomplete="off" />
+  <ul id="docs-search-results" class="search-results" aria-live="polite"></ul>
+</div>
+<hr class="sidebar-sep" />
+
+<!-- NAVIGATION -->
+<nav class="docs-nav" aria-label="Sections">
+  <ul class="nav-root">
+    
+    
+    
+    
+    
+
+    
+      <li class="nav-group">
+        <span class="nav-group-title">Documentation</span>
+        <ul class="nav-group-list">
+            
+            <li>
+              <a href="/Geopackage-so/">index</a>
+            </li>
+          
+            
+            <li>
+              <a href="/Geopackage-so/cascade_summary.html">cascade summary</a>
+            </li>
+          
+            
+            <li>
+              <a href="/Geopackage-so/data_loading.html">data loading</a>
+            </li>
+          
+            
+            <li>
+              <a href="/Geopackage-so/relationships_summary.html">relationships summary</a>
+            </li>
+          
+        </ul>
+      </li>
+    
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+      
+
+      
+      
+
+      
+      
+      
+
+      
+        <li class="nav-group">
+          <span class="nav-group-title">QGIS</span>
+          <ul class="nav-group-list">
+              
+              <li>
+                <a href="/Geopackage-so/qgis/">index</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis/custom_form.html">custom form</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis/datastream.html">datastream</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis/edit_form.html">edit form</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis/export_to_excel.html">export to excel</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis/importing_geometric_features.html">importing geometric features</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis/navigating_via_form.html">navigating via form</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis/observation.html">observation</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis/open_geopackage.html">open geopackage</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis/profileelement.html">profileelement</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis/rename_geopackage.html">rename geopackage</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis/save_form.html">save form</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis/soilplot.html">soilplot</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis/soilprofile.html">soilprofile</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis/soilsite.html">soilsite</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis/view_observation.html">view observation</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis/wrb_classification.html">wrb classification</a>
+              </li>
+            
+          </ul>
+        </li>
+      
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+      
+
+      
+      
+
+      
+      
+      
+
+      
+        <li class="nav-group">
+          <span class="nav-group-title">QFIELD</span>
+          <ul class="nav-group-list">
+              
+              <li>
+                <a href="/Geopackage-so/qfield/">index</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qfield/install.html">install</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qfield/interface.html">interface</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qfield/use_plugin.html">use plugin</a>
+              </li>
+            
+          </ul>
+        </li>
+      
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+      
+
+      
+      
+
+      
+      
+      
+
+      
+        <li class="nav-group">
+          <span class="nav-group-title">QGIS_TOOLS</span>
+          <ul class="nav-group-list">
+              
+              <li>
+                <a href="/Geopackage-so/qgis_tools/">index</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis_tools/Incremental_Data_Transfer_Tool.html">Incremental Data Transfer Tool</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis_tools/Tool_Copy_Soil_Body_Geometry.html">Tool Copy Soil Body Geometry</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis_tools/Tool_Copy_Soil_Deriver_Object_Geometry.html">Tool Copy Soil Deriver Object Geometry</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis_tools/Tool_Create_Soil_Body_Geometry.html">Tool Create Soil Body Geometry</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis_tools/Tool_Create_Soil_Deriver_ObjectGeometry.html">Tool Create Soil Deriver ObjectGeometry</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis_tools/how_to_use_models.html">how to use models</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis_tools/idt_tecnical_doc.html">idt tecnical doc</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis_tools/ph.html">ph</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/qgis_tools/soc.html">soc</a>
+              </li>
+            
+          </ul>
+        </li>
+      
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+      
+
+      
+      
+
+      
+      
+      
+
+      
+        <li class="nav-group">
+          <span class="nav-group-title">TABLES</span>
+          <ul class="nav-group-list">
+              
+              <li>
+                <a href="/Geopackage-so/tables/">index</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/codelist.html">codelist</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/datastream.html">datastream</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/derivedprofilepresenceinsoilbody.html">derivedprofilepresenceinsoilbody</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/faohorizonnotationtype.html">faohorizonnotationtype</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/isbasedonobservedsoilprofile.html">isbasedonobservedsoilprofile</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/isbasedonsoilbody.html">isbasedonsoilbody</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/isbasedonsoilderivedobject.html">isbasedonsoilderivedobject</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/isderivedfrom.html">isderivedfrom</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/observation.html">observation</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/observedproperty.html">observedproperty</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/observingprocedure.html">observingprocedure</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/obsprocedure_obsdproperty.html">obsprocedure obsdproperty</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/obsprocedure_sensor.html">obsprocedure sensor</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/otherhorizon_profileelement.html">otherhorizon profileelement</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/otherhorizonnotationtype.html">otherhorizonnotationtype</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/othersoilnametype.html">othersoilnametype</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/profileelement.html">profileelement</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/sample.html">sample</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/sampler.html">sampler</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/sampling.html">sampling</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/sampling_procedure.html">sampling procedure</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/sensor.html">sensor</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/soilbody.html">soilbody</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/soilbody_geom.html">soilbody geom</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/soilderivedobject.html">soilderivedobject</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/soilderivedobject_geom.html">soilderivedobject geom</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/soilplot.html">soilplot</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/soilprofile.html">soilprofile</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/soilsite.html">soilsite</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/thing.html">thing</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/unitofmeasure.html">unitofmeasure</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/wrbqualifiergroup_profile.html">wrbqualifiergroup profile</a>
+              </li>
+            
+              
+              <li>
+                <a href="/Geopackage-so/tables/wrbqualifiergrouptype.html">wrbqualifiergrouptype</a>
+              </li>
+            
+          </ul>
+        </li>
+      
+    
+
+  </ul>
+</nav>
+
+<!-- LUNR.JS (client-side search) -->
+<script src="https://unpkg.com/lunr/lunr.js"></script>
+<script>
+(function() {
+  const input = document.getElementById('docs-search');
+  const results = document.getElementById('docs-search-results');
+  let idx = null, docs = [];
+
+  // Helper: produce a clean label (no .md, dashes/underscores -> spaces)
+  function prettifyLabel(title, url) {
+    // fallback: take the last path segment from the URL
+    let label = (title && title.length) ? title : (url.split('/').pop() || url);
+    label = label.replace(/\.md$/i, '');
+    label = label.replace(/[-_]+/g, ' ');
+    return label;
+  }
+
+  fetch('/Geopackage-so/search.json')
+    .then(r => r.json())
+    .then(data => {
+      docs = data;
+      idx = lunr(function () {
+        this.ref('url');
+        this.field('title', { boost: 10 });
+        this.field('content');
+        data.forEach(function (doc) { this.add(doc); }, this);
+      });
+    })
+    .catch(() => { /* no-op */ });
+
+  input.addEventListener('input', function() {
+    const q = this.value.trim();
+    results.innerHTML = '';
+    if (!idx || q.length < 2) return;
+    const matches = idx.search(q);
+    matches.slice(0, 12).forEach(m => {
+      const item = docs.find(d => d.url === m.ref);
+      if (!item) return;
+      const label = prettifyLabel(item.title, item.url);
+      const li = document.createElement('li');
+      li.className = 'search-item';
+      li.innerHTML = '<a href="' + item.url + '">' + label + '</a>';
+      results.appendChild(li);
+    });
+  });
+})();
+</script>
+
+      </aside>
+
+      <div class="container-lg px-3 my-5">
+        
+          <h1><a href="https://soilwise-he.github.io/Geopackage-so/">SoilWise Geopackage</a></h1>
+        
+
+        <section class="docs-main markdown-body">
+          <h1 id="incremental-geopackage-data-transfer">Incremental GeoPackage Data Transfer</h1>
+
+<h2 id="introduction">Introduction</h2>
+
+<p><strong>GpkgToGpkg</strong> (shown in QGIS as <strong>SoilWise Incremental Data Transfer</strong>) is a QGIS Processing model designed to transfer data from a source GeoPackage, referred to as the <strong>SOURCE</strong>, to a destination GeoPackage, referred to as the <strong>TARGET</strong>.</p>
+
+<p>During execution, the model compares the tables contained in the two GeoPackages and identifies records that are available in the SOURCE but are not yet present in the TARGET. Only the missing records are appended to the destination GeoPackage.</p>
+
+<p>The comparison is primarily based on the <code class="language-plaintext highlighter-rouge">guid</code> field, which is used as a unique identifier. For some junction tables, the comparison is instead based on a combination of multiple fields. This approach allows the model to be run repeatedly on the same datasets while reducing the risk of creating duplicate records.</p>
+
+<p>The model therefore performs an <strong>incremental synchronization</strong>:</p>
+
+<ul>
+  <li>it appends missing records to the TARGET;</li>
+  <li>it does not overwrite existing tables;</li>
+  <li>it does not update records that already have the same key;</li>
+  <li>it does not delete records from the TARGET;</li>
+  <li>it does not modify the source GeoPackage.</li>
+</ul>
+
+<p>The model has a modular structure. In addition to the required parameters, users can select which data groups should be transferred, choosing among Soil Sites, Samples, observed Soil Profiles (together with their related Samples), derived Soil Profiles, Soil Bodies, and Soil Derived Objects.</p>
+
+<p>This selection is managed through QGIS <strong>Conditional Branch</strong> algorithms. Based on the enabled parameters, the model runs only the required workflow sections, including the associated descriptive tables, relationships, datastreams, and observations.</p>
+
+<div class="markdown-alert markdown-alert-important"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-report" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg> Important</p><p>The TARGET GeoPackage must already exist and must use a structure that is compatible with the SOURCE. In particular, it must contain the tables expected by the model.</p>
+</div>
+
+<div class="markdown-alert markdown-alert-tip"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-light-bulb" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg> Tip</p><p>For instructions on how to add the tool to QGIS or use it through the Model Designer, refer to the <a href="/Geopackage-so/qgis_tools/how_to_use_models.html">How to Use Processing Models in QGIS</a> guide.</p>
+</div>
+
+<h2 id="opening-the-model-execution-dialog">Opening the Model Execution Dialog</h2>
+
+<p>Double-click <strong>SoilWise Incremental Data Transfer</strong> in the Processing Toolbox, or click the <strong>Run button</strong> in the Model Designer.</p>
+
+<p>
+    <a href="../assets/gtg_02.webp" target="_blank">
+    <img src="../assets/gtg_02.webp" alt="Fig.2" align="left" width="500" />
+  </a>
+QGIS opens the model execution dialog. In this dialog, specify: <br />
+<br />
+① The <strong>source</strong> GeoPackage. <br />
+② The <strong>target</strong> GeoPackage. <br />
+③ The optional <strong>log</strong> folder. <br />
+④ The <strong>data groups</strong> to be copied. <br />
+⑤ The right-hand side of the dialog also contains the model <strong>help</strong> panel. This panel provides a brief description of the tool and explains the purpose of the available parameters.<br />
+<br />
+⑥ Click the <strong>RUN</strong> button to execute the model
+</p>
+<p><br clear="all" /><br /></p>
+
+<h1 id="configuring-the-parameters">Configuring the Parameters</h1>
+
+<h2 id="main-parameters">Main Parameters</h2>
+
+<h3 id="source-geopackage">Source GeoPackage</h3>
+
+<p>Select the SoilWise GeoPackage containing the records to be checked and transferred.</p>
+
+<p>The source GeoPackage must follow the <strong>SoilWise structure and contain the tables required by the model</strong>. It is accessed in read-only mode and is never modified during the process.</p>
+
+<h3 id="target-geopackage">Target GeoPackage</h3>
+<p>Select the existing SoilWise GeoPackage that will receive the missing records.</p>
+
+<p>The target GeoPackage must follow a <strong>SoilWise structure compatible with the source</strong>, contain the tables required by the model, and be writable. It must not be open or locked by another application while the process is running.</p>
+
+<p>Only records that are not already present in the target are copied. Existing records are neither duplicated nor updated, even if their values differ from those in the source.</p>
+
+<div class="markdown-alert markdown-alert-warning"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-alert" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg> Warning</p><p>The model does not create a complete copy of the SOURCE file and does not automatically create the full TARGET schema. Its purpose is to append missing records to a target GeoPackage that has already been prepared.</p>
+</div>
+
+<div class="markdown-alert markdown-alert-tip"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-light-bulb" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg> Tip</p><p>Make a backup copy of the TARGET before running the model.</p>
+</div>
+
+<h3 id="log-folder">Log Folder</h3>
+
+<p>The <strong>Log Folder (optional)</strong> parameter identifies the directory in which the execution log will be saved.</p>
+
+<p>The log can be used to:</p>
+
+<ul>
+  <li>verify the outcome of the processing operation;</li>
+  <li>investigate errors;</li>
+  <li>review which algorithms were executed;</li>
+  <li>retain an audit trail of the operation;</li>
+  <li>document processing runs involving large datasets.</li>
+</ul>
+
+<p>If a valid folder is selected, at the end of the run the model saves the QGIS Processing log in that folder, in a text file whose name contains the date and time of the run, for example <code class="language-plaintext highlighter-rouge">copy_log_20261201_143015.txt</code>.</p>
+
+<p>If the parameter is left empty:</p>
+
+<ul>
+  <li>data transfer is still performed;</li>
+  <li>no log file is created.</li>
+</ul>
+
+<h2 id="data-selection-parameters">Data Selection Parameters</h2>
+
+<p>The following six check boxes allow the transfer to be restricted to specific data groups. <strong>All of them are enabled by default.</strong></p>
+
+<p>They can be enabled individually or in combination. The selected combination determines which sections of the model are executed.</p>
+
+<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-info" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg> Note</p><p>In QGIS these check boxes are defined as <em>advanced</em> parameters: if you do not see them in the dialog, expand the <strong>Advanced Parameters</strong> section.</p>
+</div>
+
+<div class="markdown-alert markdown-alert-important"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-report" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg> Important</p><p>Three rules apply to every combination:</p>
+
+<ol>
+  <li>A data group is copied <strong>only if its check box is enabled</strong>. Disabling a check box never removes anything from the TARGET.</li>
+  <li>Some tables are <strong>always</strong> updated, whatever the selection (see <em>Tables Copied Regardless of the Selection</em>).</li>
+  <li><strong>Datastreams and observations are copied together with the entity they belong to</strong> (see <em>How Datastreams and Observations Are Selected</em>).</li>
+</ol>
+</div>
+
+<h3 id="include-soil-sites">Include Soil Sites</h3>
+
+<p>The <strong>Include Soil Sites</strong> parameter controls the transfer of data related to Soil Sites.</p>
+
+<h4 id="when-the-parameter-is-enabled">When the parameter is enabled</h4>
+
+<p>The model copies:</p>
+
+<ul>
+  <li>records from the <code class="language-plaintext highlighter-rouge">soilsite</code> table that are not already present in the TARGET, with their geometry;</li>
+  <li>datastreams associated with the Soil Sites that are copied in this run;</li>
+  <li>observations linked to those datastreams.</li>
+</ul>
+
+<h4 id="when-the-parameter-is-disabled">When the parameter is disabled</h4>
+
+<p>The model does not copy:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">soilsite</code> records;</li>
+  <li>datastreams linked to Soil Sites;</li>
+  <li>observations associated with those datastreams.</li>
+</ul>
+
+<p>Disabling this parameter does not prevent other selected data groups from being processed.</p>
+
+<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-info" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg> Note</p><p>Soil Plots refer to a Soil Site. The Soil Plots copied together with observed profiles or with samples are copied as they are: the Soil Sites they refer to are <strong>not</strong> copied by those parameters. Make sure that these Soil Sites are already in the TARGET, or enable <strong>Include Soil Sites</strong> as well.</p>
+</div>
+
+<h3 id="include-sample">Include Sample</h3>
+
+<p>The <strong>Include Sample</strong> parameter controls the transfer of samples that are <strong>not</strong> linked to a profile element. (Samples taken on profile elements of observed profiles are controlled by <strong>Include Observed Soil Profiles and related Samples</strong>.)</p>
+
+<h4 id="when-the-parameter-is-enabled-1">When the parameter is enabled</h4>
+
+<p>The model copies:</p>
+
+<ul>
+  <li>the samples (<code class="language-plaintext highlighter-rouge">sample</code>) that are not yet in the TARGET and are not linked to a profile element by any sampling record (samples without any sampling record are included);</li>
+  <li>the sampling records (<code class="language-plaintext highlighter-rouge">sampling</code>) of those samples, located on a Soil Plot;</li>
+  <li>the Soil Plots (<code class="language-plaintext highlighter-rouge">soilplot</code>) that those sampling records refer to, when they are not yet in the TARGET;</li>
+  <li>the datastreams, not yet in the TARGET, whose Feature of Interest is a sample that is not linked to a profile element;</li>
+  <li>the observations of those datastreams.</li>
+</ul>
+
+<p>The Soil Sites of the copied Soil Plots, profile elements and profiles are not copied by this parameter.</p>
+
+<h4 id="when-the-parameter-is-disabled-1">When the parameter is disabled</h4>
+
+<p>The model does not copy the samples, sampling records, Soil Plots, datastreams and observations listed above.</p>
+
+<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-info" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg> Note</p><p>Samplers and sampling procedures are copied <strong>whatever the selection</strong>: they do not depend on this parameter.</p>
+</div>
+
+<h3 id="include-observed-soil-profiles-and-related-samples">Include Observed Soil Profiles and related Samples</h3>
+
+<p>The <strong>Include Observed Soil Profiles and related Samples</strong> parameter controls the transfer of observed Soil Profiles and of the samples taken on their profile elements.</p>
+
+<p>Observed profiles are identified by the following condition:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>isderived = 0
+</code></pre></div></div>
+
+<h4 id="when-the-parameter-is-enabled-2">When the parameter is enabled</h4>
+
+<p>The model copies:</p>
+
+<ul>
+  <li>observed Soil Profiles that are not yet in the TARGET;</li>
+  <li>the Soil Plots that are the location of an observed profile and are not yet in the TARGET;</li>
+  <li>the Profile Elements (horizons and layers) of the copied profiles;</li>
+  <li>the descriptive and classification data of the copied profiles and elements: FAO horizon notations, other horizon notations and their links, WRB qualifier groups and their links;</li>
+  <li>the records of <code class="language-plaintext highlighter-rouge">othersoilnametype</code> that are not yet in the TARGET (all of them, not only those of the copied profiles);</li>
+  <li>datastreams related to the copied profiles and profile elements;</li>
+  <li>observations linked to those datastreams;</li>
+  <li><strong>the related samples</strong>: the samples linked, through a sampling record, to a profile element of an observed profile, together with their sampling records, the datastreams linked to those samples or to the sampled profile elements, and the observations of those datastreams;</li>
+  <li>the relationship with derived profiles (<code class="language-plaintext highlighter-rouge">isderivedfrom</code>), when <strong>Include Derived Soil Profiles</strong> is also enabled;</li>
+  <li>the relationship with Soil Derived Objects (<code class="language-plaintext highlighter-rouge">isbasedonobservedsoilprofile</code>), when <strong>Include Soil Derived Objects</strong> is also enabled.</li>
+</ul>
+
+<h4 id="when-the-parameter-is-disabled-2">When the parameter is disabled</h4>
+
+<p>Profiles where <code class="language-plaintext highlighter-rouge">isderived = 0</code> are not appended to the TARGET, Soil Plots of observed profiles are not copied, and the related samples are not copied.</p>
+
+<p>The relationships that require observed profiles (<code class="language-plaintext highlighter-rouge">isderivedfrom</code>, <code class="language-plaintext highlighter-rouge">isbasedonobservedsoilprofile</code>) are also skipped.</p>
+
+<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-info" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg> Note</p><p>The profile-related tables (profile elements, classifications, datastreams and observations) are processed when <strong>at least one</strong> of the two profile check boxes is enabled. If only <strong>Include Derived Soil Profiles</strong> is enabled, they are processed for derived profiles only.</p>
+</div>
+
+<h3 id="include-derived-soil-profiles">Include Derived Soil Profiles</h3>
+
+<p>The <strong>Include Derived Soil Profiles</strong> parameter controls the transfer of derived Soil Profiles.</p>
+
+<p>Derived profiles are identified by the following condition:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>isderived = 1
+</code></pre></div></div>
+
+<h4 id="when-the-parameter-is-enabled-3">When the parameter is enabled</h4>
+
+<p>The model copies:</p>
+
+<ul>
+  <li>derived Soil Profiles that are not yet in the TARGET;</li>
+  <li>the Profile Elements of the copied profiles;</li>
+  <li>the same descriptive and classification data listed for observed profiles;</li>
+  <li>datastreams related to the copied profiles and profile elements, and the linked observations;</li>
+  <li>the relationship with observed profiles (<code class="language-plaintext highlighter-rouge">isderivedfrom</code>), when <strong>Include Observed Soil Profiles and related Samples</strong> is also enabled;</li>
+  <li>the presence of derived profiles in Soil Bodies (<code class="language-plaintext highlighter-rouge">derivedprofilepresenceinsoilbody</code>), when <strong>Include Soil Bodies</strong> is also enabled.</li>
+</ul>
+
+<p>Soil Plots are not copied by this parameter, because derived profiles have no point location.</p>
+
+<h4 id="when-the-parameter-is-disabled-3">When the parameter is disabled</h4>
+
+<p>Profiles where <code class="language-plaintext highlighter-rouge">isderived = 1</code> are not appended to the TARGET.</p>
+
+<p>Relationships that require derived profiles (<code class="language-plaintext highlighter-rouge">isderivedfrom</code>, <code class="language-plaintext highlighter-rouge">derivedprofilepresenceinsoilbody</code>) are also not copied.</p>
+
+<h3 id="relationship-between-observed-and-derived-profiles">Relationship Between Observed and Derived Profiles</h3>
+
+<p>When both of the following parameters are enabled:</p>
+
+<ul>
+  <li><strong>Include Observed Soil Profiles and related Samples</strong>;</li>
+  <li><strong>Include Derived Soil Profiles</strong>;</li>
+</ul>
+
+<p>the model also enables the transfer of the <code class="language-plaintext highlighter-rouge">isderivedfrom</code> table.</p>
+
+<p>This table represents the relationship between a derived profile and the observed profile from which it was derived.</p>
+
+<p>The relationship is copied only when both profile groups are selected, and only for the links whose two profiles are already in the TARGET. This prevents the TARGET from receiving a relationship that points to a profile that has not been included.</p>
+
+<p>The possible combinations are therefore:</p>
+
+<ul>
+  <li><strong>observed profiles only:</strong> <code class="language-plaintext highlighter-rouge">isderivedfrom</code> is not copied;</li>
+  <li><strong>derived profiles only:</strong> <code class="language-plaintext highlighter-rouge">isderivedfrom</code> is not copied;</li>
+  <li><strong>observed and derived profiles:</strong> both groups and <code class="language-plaintext highlighter-rouge">isderivedfrom</code> are copied;</li>
+  <li><strong>neither group selected:</strong> no profile-related table is copied (the Soil Profile workflow is not executed).</li>
+</ul>
+
+<h3 id="include-soil-bodies">Include Soil Bodies</h3>
+
+<p>The <strong>Include Soil Bodies</strong> parameter controls the transfer of data related to Soil Bodies.</p>
+
+<h4 id="when-the-parameter-is-enabled-4">When the parameter is enabled</h4>
+
+<p>The model copies:</p>
+
+<ul>
+  <li>the records from the <code class="language-plaintext highlighter-rouge">soilbody</code> table that are not yet in the TARGET and <strong>have at least one geometry</strong> in the SOURCE;</li>
+  <li>the geometries stored in <code class="language-plaintext highlighter-rouge">soilbody_geom</code> that are not yet in the TARGET;</li>
+  <li><code class="language-plaintext highlighter-rouge">derivedprofilepresenceinsoilbody</code> (for Soil Bodies that have a geometry), when <strong>Include Derived Soil Profiles</strong> is also enabled;</li>
+  <li><code class="language-plaintext highlighter-rouge">isbasedonsoilbody</code>, when <strong>Include Soil Derived Objects</strong> is also enabled.</li>
+</ul>
+
+<h4 id="when-the-parameter-is-disabled-4">When the parameter is disabled</h4>
+
+<p>The model does not copy:</p>
+
+<ul>
+  <li>Soil Body records;</li>
+  <li>their geometries;</li>
+  <li>relationships that depend on the presence of Soil Bodies (<code class="language-plaintext highlighter-rouge">derivedprofilepresenceinsoilbody</code>, <code class="language-plaintext highlighter-rouge">isbasedonsoilbody</code>).</li>
+</ul>
+
+<p>This parameter can be combined with <strong>Include Derived Soil Profiles</strong> and <strong>Include Soil Derived Objects</strong> to preserve relationships between the corresponding domains.</p>
+
+<h3 id="include-soil-derived-objects">Include Soil Derived Objects</h3>
+
+<p>The <strong>Include Soil Derived Objects</strong> parameter controls the transfer of Soil Derived Objects.</p>
+
+<h4 id="when-the-parameter-is-enabled-5">When the parameter is enabled</h4>
+
+<p>The model copies:</p>
+
+<ul>
+  <li>the records from the <code class="language-plaintext highlighter-rouge">soilderivedobject</code> table that are not yet in the TARGET and <strong>have at least one geometry</strong> in the SOURCE;</li>
+  <li>their geometries (<code class="language-plaintext highlighter-rouge">soilderivedobject_geom</code>), when they are not yet in the TARGET and the derived object is in the TARGET;</li>
+  <li>the records of the <code class="language-plaintext highlighter-rouge">isbasedonsoilderivedobject</code> relationship table that are not yet in the TARGET;</li>
+  <li>datastreams linked to the Soil Derived Objects copied in this run;</li>
+  <li>observations associated with those datastreams;</li>
+  <li><code class="language-plaintext highlighter-rouge">isbasedonobservedsoilprofile</code>, when <strong>Include Observed Soil Profiles and related Samples</strong> is also enabled (only for links whose profile and derived object are in the TARGET);</li>
+  <li><code class="language-plaintext highlighter-rouge">isbasedonsoilbody</code>, when <strong>Include Soil Bodies</strong> is also enabled.</li>
+</ul>
+
+<h4 id="when-the-parameter-is-disabled-5">When the parameter is disabled</h4>
+
+<p>The model does not copy:</p>
+
+<ul>
+  <li>Soil Derived Objects and their geometries;</li>
+  <li>their related datastreams;</li>
+  <li>linked observations;</li>
+  <li>relationships that depend on the presence of Soil Derived Objects.</li>
+</ul>
+
+<h2 id="tables-copied-regardless-of-the-selection">Tables Copied Regardless of the Selection</h2>
+
+<p>The following reference tables are updated <strong>every time the model runs</strong>, even if all the data selection check boxes are disabled. For each of them, the records that are missing from the TARGET are appended.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Table</th>
+      <th>Content</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">codelist</code></td>
+      <td>Code lists used to validate coded values</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">unitofmeasure</code></td>
+      <td>Units of measure</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">observedproperty</code></td>
+      <td>Observed properties</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sensor</code></td>
+      <td>Sensors</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">observingprocedure</code></td>
+      <td>Observing procedures</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">obsprocedure_obsdproperty</code></td>
+      <td>Allowed procedure and observed property pairs</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">obsprocedure_sensor</code></td>
+      <td>Procedure and sensor pairs</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">thing</code></td>
+      <td>Things</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sampler</code></td>
+      <td>Samplers (devices, tools or agents used to take samples)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sampling_procedure</code></td>
+      <td>Sampling procedures</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-info" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg> Note</p><p>These tables are copied in full (all the missing records), not only the records related to the selected data groups.</p>
+</div>
+
+<h2 id="which-tables-are-copied-summary">Which Tables Are Copied: Summary</h2>
+
+<p>The table shows which check boxes make the model copy each group of tables.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Tables</th>
+      <th style="text-align: center">Soil Sites</th>
+      <th style="text-align: center">Sample</th>
+      <th style="text-align: center">Observed Profiles (+ samples)</th>
+      <th style="text-align: center">Derived Profiles</th>
+      <th style="text-align: center">Soil Bodies</th>
+      <th style="text-align: center">Soil Derived Objects</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Soil Sites (<code class="language-plaintext highlighter-rouge">soilsite</code>)</td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td>Soil Plots (<code class="language-plaintext highlighter-rouge">soilplot</code>)</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td>Samples and sampling records (<code class="language-plaintext highlighter-rouge">sample</code>, <code class="language-plaintext highlighter-rouge">sampling</code>)</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td>Soil Profiles (<code class="language-plaintext highlighter-rouge">soilprofile</code>) — only the selected type</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td>Profile Elements (<code class="language-plaintext highlighter-rouge">profileelement</code>)</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td>Horizon notations (<code class="language-plaintext highlighter-rouge">faohorizonnotationtype</code>, <code class="language-plaintext highlighter-rouge">otherhorizonnotationtype</code>, <code class="language-plaintext highlighter-rouge">otherhorizon_profileelement</code>)</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td>WRB qualifiers (<code class="language-plaintext highlighter-rouge">wrbqualifiergrouptype</code>, <code class="language-plaintext highlighter-rouge">wrbqualifiergroup_profile</code>)</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td>Other soil names (<code class="language-plaintext highlighter-rouge">othersoilnametype</code>)</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td>Observed ↔ derived profiles (<code class="language-plaintext highlighter-rouge">isderivedfrom</code>)</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">●</td>
+      <td style="text-align: center">●</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td>Soil Bodies (<code class="language-plaintext highlighter-rouge">soilbody</code>, <code class="language-plaintext highlighter-rouge">soilbody_geom</code>)</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td>Derived profiles in Soil Bodies (<code class="language-plaintext highlighter-rouge">derivedprofilepresenceinsoilbody</code>)</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">●</td>
+      <td style="text-align: center">●</td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td>Soil Derived Objects (<code class="language-plaintext highlighter-rouge">soilderivedobject</code>, <code class="language-plaintext highlighter-rouge">soilderivedobject_geom</code>, <code class="language-plaintext highlighter-rouge">isbasedonsoilderivedobject</code>)</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">✔</td>
+    </tr>
+    <tr>
+      <td>Derived objects ↔ observed profiles (<code class="language-plaintext highlighter-rouge">isbasedonobservedsoilprofile</code>)</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">●</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">●</td>
+    </tr>
+    <tr>
+      <td>Derived objects ↔ Soil Bodies (<code class="language-plaintext highlighter-rouge">isbasedonsoilbody</code>)</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">●</td>
+      <td style="text-align: center">●</td>
+    </tr>
+    <tr>
+      <td>Datastreams and observations of Soil Sites</td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td>Datastreams and observations of samples</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td>Datastreams and observations of profiles and profile elements</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center">✔</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td>Datastreams and observations of Soil Derived Objects</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">✔</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Legend</strong></p>
+
+<ul>
+  <li><strong>✔</strong> the check box is enough to copy the table; when a row has several ✔, any one of them is enough.</li>
+  <li><strong>●</strong> the table is copied only when <strong>all</strong> the check boxes marked with ● in that row are enabled.</li>
+  <li>The reference tables listed in the previous section are always copied.</li>
+</ul>
+
+<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-info" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg> Note</p><p>The same table can receive different records from different check boxes. For example, <code class="language-plaintext highlighter-rouge">soilplot</code> receives the plots of observed profiles from <strong>Include Observed Soil Profiles and related Samples</strong> and the plots referenced by samples from <strong>Include Sample</strong>.</p>
+</div>
+
+<h2 id="selecting-parameter-combinations">Selecting Parameter Combinations</h2>
+
+<p>The parameters can be used independently, but some combinations preserve a more complete set of relationships. In every case the tables listed in <em>Tables Copied Regardless of the Selection</em> are also updated.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>What you want to copy</th>
+      <th>Enable</th>
+      <th>What is copied (in addition to the reference tables)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Reference data only</td>
+      <td>nothing</td>
+      <td>Nothing else</td>
+    </tr>
+    <tr>
+      <td>Soil Sites</td>
+      <td><strong>Include Soil Sites</strong></td>
+      <td>Soil Sites, with their datastreams and observations</td>
+    </tr>
+    <tr>
+      <td>Samples</td>
+      <td><strong>Include Sample</strong></td>
+      <td>Samples not linked to profile elements, their sampling records, the Soil Plots they refer to, datastreams and observations</td>
+    </tr>
+    <tr>
+      <td>Observed Soil Profiles</td>
+      <td><strong>Include Observed Soil Profiles and related Samples</strong></td>
+      <td>Observed profiles, their Soil Plots, profile elements, classification data, datastreams and observations, and the samples taken on their profile elements (with sampling records, datastreams and observations)</td>
+    </tr>
+    <tr>
+      <td>Derived Soil Profiles</td>
+      <td><strong>Include Derived Soil Profiles</strong></td>
+      <td>Derived profiles, profile elements, classification data, datastreams and observations (no Soil Plots, no <code class="language-plaintext highlighter-rouge">isderivedfrom</code>)</td>
+    </tr>
+    <tr>
+      <td>Observed and derived Soil Profiles</td>
+      <td><strong>Include Observed Soil Profiles and related Samples</strong> + <strong>Include Derived Soil Profiles</strong></td>
+      <td>Both groups, with all the related data, and the <code class="language-plaintext highlighter-rouge">isderivedfrom</code> relationship</td>
+    </tr>
+    <tr>
+      <td>Soil Bodies</td>
+      <td><strong>Include Soil Bodies</strong></td>
+      <td>Soil Bodies that have a geometry, and their geometries</td>
+    </tr>
+    <tr>
+      <td>Soil Bodies and derived Soil Profiles</td>
+      <td><strong>Include Soil Bodies</strong> + <strong>Include Derived Soil Profiles</strong></td>
+      <td>Soil Bodies, derived profiles with their data, and the <code class="language-plaintext highlighter-rouge">derivedprofilepresenceinsoilbody</code> relationship</td>
+    </tr>
+    <tr>
+      <td>Soil Derived Objects</td>
+      <td><strong>Include Soil Derived Objects</strong></td>
+      <td>Soil Derived Objects that have a geometry, their geometries, the relationships between derived objects, datastreams and observations</td>
+    </tr>
+    <tr>
+      <td>Soil Derived Objects and observed Soil Profiles</td>
+      <td><strong>Include Soil Derived Objects</strong> + <strong>Include Observed Soil Profiles and related Samples</strong></td>
+      <td>The above, observed profiles with their data and samples, and the <code class="language-plaintext highlighter-rouge">isbasedonobservedsoilprofile</code> relationship</td>
+    </tr>
+    <tr>
+      <td>Soil Derived Objects and Soil Bodies</td>
+      <td><strong>Include Soil Derived Objects</strong> + <strong>Include Soil Bodies</strong></td>
+      <td>The above, Soil Bodies and the <code class="language-plaintext highlighter-rouge">isbasedonsoilbody</code> relationship</td>
+    </tr>
+    <tr>
+      <td>Everything (default)</td>
+      <td>All six check boxes</td>
+      <td>All the tables listed in this guide</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="markdown-alert markdown-alert-tip"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-light-bulb" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg> Tip</p><p>To preserve all relationships between two domains, enable both relevant parameters. Otherwise, the model may omit the relationship table to avoid references to entities that are not present in the TARGET.</p>
+</div>
+
+<div class="markdown-alert markdown-alert-tip"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-light-bulb" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg> Tip</p><p>Records that point to other records (for example, a Soil Plot refers to a Soil Site) are copied as they are: if the record they refer to is not already in the TARGET and is not copied in the same run, the reference will point to a missing record. Enable the related data groups together, or load them in a previous run.</p>
+</div>
+
+<h2 id="how-datastreams-and-observations-are-selected">How Datastreams and Observations Are Selected</h2>
+
+<p><strong>Soil Sites, profiles, profile elements and derived objects.</strong> Datastreams and observations are copied <strong>together with the entity they refer to</strong> (Feature of Interest), in the same run:</p>
+
+<ul>
+  <li>a <strong>datastream</strong> is copied only if it is not yet in the TARGET <strong>and</strong> the entity it refers to is copied in this run;</li>
+  <li>an <strong>observation</strong> is copied only if it is not yet in the TARGET <strong>and</strong> its datastream is copied in this run.</li>
+</ul>
+
+<div class="markdown-alert markdown-alert-warning"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-alert" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg> Warning</p><p>As a consequence, <strong>new datastreams or new observations of a Soil Site, profile, profile element or derived object that is already in the TARGET are not transferred</strong> by this model.</p>
+
+<p><em>Example:</em> in the first run, Soil Site A is copied together with its datastreams and observations. Later, new observations are recorded for Soil Site A in the SOURCE. In the second run, Soil Site A is already in the TARGET, so it is not selected again and its new observations are not copied.</p>
+</div>
+
+<p><strong>Samples.</strong> The datastreams whose Feature of Interest is a sample (and the datastreams of the profile elements on which a sample was taken, for observed profiles) are selected independently of the run in which the sample was copied: a datastream of a sample is copied if it is not yet in the TARGET, even if the sample was already there. The observations are copied only for the datastreams copied in the same run.</p>
+
+<p>Datastreams and observations of a data group whose check box is disabled are never copied.</p>
+
+<h2 id="what-the-model-does-not-do">What the Model Does Not Do</h2>
+
+<ul>
+  <li>It does <strong>not update</strong> records that are already in the TARGET, even if they have different values in the SOURCE.</li>
+  <li>It does <strong>not delete</strong> records from the TARGET.</li>
+  <li>It does <strong>not modify</strong> the SOURCE.</li>
+  <li>It does <strong>not create</strong> the TARGET or its structure.</li>
+  <li>It does <strong>not check</strong> that the records referenced by the copied records (for example, the Soil Site of a Soil Plot) are already in the TARGET.</li>
+</ul>
+
+<h2 id="before-and-after-the-run">Before and After the Run</h2>
+
+<p><strong>Before running the model</strong></p>
+
+<ul>
+  <li>make a backup copy of the TARGET;</li>
+  <li>check that the SOURCE and the TARGET use the same structure;</li>
+  <li>close the TARGET in any other application;</li>
+  <li>enable the data groups you need, together with the related groups if you want to preserve the relationships;</li>
+  <li>select a log folder if you want to keep a record of the run.</li>
+</ul>
+
+<p><strong>After running the model</strong></p>
+
+<ul>
+  <li>open the log file and check that no errors were reported;</li>
+  <li>compare the number of records in the TARGET tables with what you expected;</li>
+  <li>remember that the model can be run again on the same datasets: records already in the TARGET are not copied again.</li>
+</ul>
+
+<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-info" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg> Note</p><p>Refer to the <a href="/Geopackage-so/qgis_tools/idt_tecnical_doc.html">model’s technical documentation</a> for a detailed explanation of its internal structure and workflow logic.</p>
+</div>
+
+
+        </section>
+
+        
+          <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source. <a href="https://github.com/soilwise-he/Geopackage-so/edit/gh-pages/qgis_tools/Incremental_Data_Transfer_Tool.md">Improve this page</a>.
+          </div>
+        
+      </div>
+    </div>
+    <!-- ▲▲▲ Fine blocco centrale ▲▲▲ -->
+
+
+      
+      <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+        This site is open source. <a href="https://github.com/soilwise-he/Geopackage-so/edit/gh-pages/qgis_tools/Incremental_Data_Transfer_Tool.md">Improve this page</a>.
+      </div>
+      
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+            integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg="
+            crossorigin="anonymous"></script>
+    <script>anchors.add();</script>
+  </body>
+</html>
